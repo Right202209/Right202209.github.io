@@ -1,0 +1,55 @@
+{%- include lang.html -%}
+{%- assign M = site.data.moments -%}
+{%- assign items = M[L] | default: empty -%}
+
+<div class="mo-root" data-moments>
+  {% if items.size > 0 %}
+  <div class="mo-filters" role="group" aria-label="{{ t.moments_title }}">
+    <button type="button" class="mo-filter" data-mo-filter="all" aria-pressed="true">
+      {{ t.moments_all }}<span class="mo-cnt">{{ items.size }}</span>
+    </button>
+    {% for pair in M.tags %}
+      {% assign tk = pair[0] %}
+      {% assign tv = pair[1] %}
+      {% assign tcnt = items | where: "tag", tk | size %}
+      {% if tcnt > 0 %}
+      <button type="button" class="mo-filter" data-mo-filter="{{ tk }}" aria-pressed="false">
+        {{ tv[L] | default: tk }}<span class="mo-cnt">{{ tcnt }}</span>
+      </button>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <ol class="mo-stream">
+    {% for item in items %}
+      {% assign tinfo = M.tags[item.tag] %}
+      {% assign tlabel = tinfo[L] | default: item.tag %}
+    <li class="mo-item" data-mo-tag="{{ item.tag }}">
+      <article class="mo-card">
+        <header class="mo-head">
+          {% if item.mood %}<span class="mo-mood" aria-hidden="true">{{ item.mood }}</span>{% endif %}
+          {% if tlabel %}<span class="mo-tag" data-tag="{{ item.tag }}">{{ tlabel }}</span>{% endif %}
+          <time class="mo-time" datetime="{{ item.date | date_to_xmlschema }}">
+            {{ item.date | date: t.date_short }}{% if item.time %} · {{ item.time }}{% endif %}
+          </time>
+        </header>
+        <div class="mo-body">{{ item.text | markdownify }}</div>
+        {% if item.quote %}<blockquote class="mo-quote">{{ item.quote }}</blockquote>{% endif %}
+        {% if item.link %}
+          {% if item.link.search_tab %}
+            <button type="button" class="mo-link" data-search-open="{{ item.link.search_tab }}">{{ item.link.label }}</button>
+          {% elsif item.link.url %}
+            {% assign is_ext = false %}
+            {% if item.link.url contains 'http://' or item.link.url contains 'https://' %}{% assign is_ext = true %}{% endif %}
+            <a class="mo-link" href="{% if is_ext %}{{ item.link.url }}{% else %}{{ item.link.url | relative_url }}{% endif %}"{% if is_ext %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.link.label }}</a>
+          {% endif %}
+        {% endif %}
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="mo-empty" data-mo-empty hidden>{{ t.moments_empty }}</p>
+  {% else %}
+  <p class="mo-empty">{{ t.moments_empty }}</p>
+  {% endif %}
+</div>

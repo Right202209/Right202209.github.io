@@ -1,0 +1,26 @@
+# ------------------------------------------------------------
+#  站点音乐库 (Widget Dock · Music Player)
+#  · enabled: false → 在小组件坞中隐藏音乐播放器组件
+#  · autoplay: true → 支持主动播放（受浏览器自动播放策略限制时，会在访客首次交互后自动解锁；
+#                     若访客手动暂停或关闭“主动播放”，会尊重访客选择不再打扰）
+#  · resume: true   → 站内跨页面跳转时自动记忆曲目与进度并续播
+#  · mode: loop     → 默认循环模式：loop（列表循环）| one（单曲循环）| shuffle（随机播放）
+#  · volume: 0.72   → 初始音量（0.0 ~ 1.0）
+#
+#  曲目地址 src 支持：
+#    - 图床/在线直链：https://imgbed.droite.ggff.net/file/music/xxx.m4a
+#    - GitHub CDN：  gh:OWNER/REPO@main/path/song.mp3
+#    - 站内路径：    /assets/audio/song.mp3
+#    - 仅文件名：    song.mp3（自动指向 /assets/audio/song.mp3）
+# ------------------------------------------------------------
+enabled: true
+autoplay: true
+resume: true
+mode: loop
+volume: 0.72
+
+tracks:
+  - src: "https://imgbed.droite.ggff.net/file/music/1796923554428_New-Years-Day.m4a"
+    title: "New Year's Day"
+    artist: "Taylor Swift"
+    # cover: "https://imgbed.droite.ggff.net/file/xxx.jpg"

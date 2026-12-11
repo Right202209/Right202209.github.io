@@ -1,0 +1,10 @@
+---
+layout: page
+ref: moments
+back: life
+title: 动态
+description: 没来得及写成长文的碎片、日常与深夜念头。
+permalink: /life/moments/
+---
+{% include optional-page.html on=site.data.moments.enabled to="life" %}
+{% if site.data.moments.enabled != false %}{% include moments/list.html %}{% endif %}

@@ -1,0 +1,11 @@
+---
+layout: page
+ref: insights
+back: life
+wide: true
+title: 可视化
+description: 过去 90 天的 AI 使用轨迹，以及这座小站的实时写作切片。
+permalink: /life/insights/
+---
+{% include optional-page.html on=site.data.insights.enabled to="life" %}
+{% if site.data.insights.enabled != false %}{% include insights/dashboard.html %}{% endif %}

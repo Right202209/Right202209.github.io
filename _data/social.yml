@@ -1,6 +1,7 @@
 # Social links, shown on the Social page in this order.
 # icon: a slug from https://simpleicons.org (e.g. instagram, github, x, xiaohongshu, bilibili, zhihu, weibo, wechat, telegram, linkedin, youtube, mastodon, threads, douban, spotify, strava, rss, gmail)
 # url:  a full link; links starting with "/" stay on this site; "mailto:" works too
+# copy: set to true to copy the resolved link on click (or a string to copy that value) (optional)
 # note: one short line per language (optional)
 # Delete an entry, or set `hidden: true`, to hide it.
 
@@ -26,6 +27,7 @@
   icon: rss
   handle: feed.xml
   url: /feed.xml
+  copy: true
   note: { zh-CN: 不打扰的订阅。, en: Subscribe without being disturbed. }
 
 - name: Instagram

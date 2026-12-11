@@ -1,6 +1,25 @@
 {% include lang.html %}
+{%- assign is_life = false -%}
+{%- if page.url contains '/life/' -%}{%- assign is_life = true -%}{%- endif -%}
+{%- assign show_intro = false -%}
+{%- if page.ref == "home" and site.data.intro and site.data.intro.enabled != false -%}{%- assign show_intro = true -%}{%- endif -%}
+{%- assign show_bot = false -%}
+{%- if site.data.bot and site.data.bot.enabled != false -%}
+  {%- if site.data.bot.scope != 'life' or is_life -%}{%- assign show_bot = true -%}{%- endif -%}
+{%- endif -%}
 <footer class="site-footer">
-  <div class="wrap">
-    <p class="fine">© {{ site.time | date: "%Y" }} {{ site.author }}. {{ t.footer }} Powered by <a href="https://jekyllrb.com/">Jekyll</a>. Hosted by <a href="https://pages.github.com/">GitHub Pages</a>. Photos from <a href="https://unsplash.com/">Unsplash</a>. </p>
+  <div class="wrap footer-bar">
+    <p class="fine">© {{ site.time | date: "%Y" }} {{ site.author }}. {{ t.footer }} Powered by <a href="https://jekyllrb.com/">Jekyll</a>. Hosted by <a href="https://pages.github.com/">GitHub Pages</a>. Photos from <a href="https://unsplash.com/">Unsplash</a>.</p>
+    {% if show_intro or show_bot %}
+    <div class="footer-actions">
+      {% if show_intro %}
+      {% assign _it = site.data.intro[L] | default: site.data.intro['zh-CN'] %}
+      <button type="button" class="footer-chip" data-di-picker-open>✦ {{ _it.replay }}</button>
+      {% endif %}
+      {% if show_bot %}
+      <button type="button" class="footer-chip" data-bot-restore>{{ t.bot_restore }}</button>
+      {% endif %}
+    </div>
+    {% endif %}
   </div>
 </footer>

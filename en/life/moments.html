@@ -1,0 +1,10 @@
+---
+layout: page
+ref: moments
+back: life
+title: Moments
+description: Short fragments, daily sparks, and thoughts too small for an essay.
+permalink: /en/life/moments/
+---
+{% include optional-page.html on=site.data.moments.enabled to="life" %}
+{% if site.data.moments.enabled != false %}{% include moments/list.html %}{% endif %}

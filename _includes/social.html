@@ -1,15 +1,27 @@
 {% include lang.html %}
+{% assign default_feed = site.data.i18n[site.lang].feed %}
 <div class="social-grid">
   {% for s in site.data.social %}{% unless s.hidden %}
-  {% assign su = s.url %}{% if su == "/feed.xml" %}{% assign su = t.feed %}{% endif %}
+  {% assign su = s.url | default: "" %}{% if default_feed and su == default_feed %}{% assign su = t.feed %}{% endif %}
   {% assign first = su | slice: 0 %}
   {% if first == "/" %}{% assign href = su | relative_url %}{% else %}{% assign href = su %}{% endif %}
-  <a class="social-item" href="{{ href }}"{% unless first == "/" or su contains "mailto:" %} target="_blank" rel="me noopener"{% endunless %}>
+  {% assign use_button = false %}{% if s.copy and href == "" %}{% assign use_button = true %}{% endif %}
+  {% if use_button and s.copy != true %}
+  <button type="button" class="social-item" data-copy-link="{{ s.copy | escape }}" data-copy-label="{{ t.social_copy | escape }}" data-copied-label="{{ t.social_copied | escape }}" data-copy-failed-label="{{ t.social_copy_failed | escape }}">
+  {% elsif use_button %}
+  {% continue %}
+  {% else %}
+  <a class="social-item" href="{{ href }}"{% if s.copy %} data-copy-link{% if s.copy != true %}="{{ s.copy | escape }}"{% endif %} data-copy-label="{{ t.social_copy | escape }}" data-copied-label="{{ t.social_copied | escape }}" data-copy-failed-label="{{ t.social_copy_failed | escape }}" data-no-prerender{% else %}{% unless first == "/" or su contains "mailto:" %} target="_blank" rel="me noopener"{% endunless %}{% endif %}>
+  {% endif %}
     <span class="social-icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/{{ s.icon | default: 'rss' }}.svg')" aria-hidden="true"></span>
     <span class="social-text">
-      <strong>{{ s.name }}</strong>
-      <span>{{ s.note[L] | default: s.handle }}</span>
+      <span class="social-head">
+        <strong>{{ s.name }}</strong>
+        {% if s.copy %}<span class="social-copy-badge" data-copy-status>{{ t.social_copy }}</span>{% endif %}
+      </span>
+      <span class="social-note">{{ s.note[L] | default: s.handle }}</span>
     </span>
-  </a>
+    {% if s.copy %}<span class="sr-only" data-copy-live role="status" aria-live="polite"></span>{% endif %}
+  {% if use_button %}</button>{% else %}</a>{% endif %}
   {% endunless %}{% endfor %}
 </div>

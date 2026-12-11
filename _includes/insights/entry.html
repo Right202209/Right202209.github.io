@@ -1,0 +1,32 @@
+{%- comment -%}
+  Pluggable: drop {% include insights/entry.html %} into the Life page (matching weeks/entry.html).
+{%- endcomment -%}
+{%- include lang.html -%}
+{%- assign D = site.data.insights -%}
+{%- assign _ip = site.pages | where: "ref", "insights" | where: "lang", L | first -%}
+{%- if D and D.enabled != false and D.entry != false and _ip -%}
+  {%- assign _ai = D.ai -%}
+  {%- assign _tok_b = _ai.total_tokens_m | divided_by: 1000.0 | round: 2 -%}
+  {%- assign _ph_t = "{tok}" -%}{%- assign _ph_d = "{days}" -%}
+  {%- capture _b_t -%}<b>{{ _tok_b }}B</b>{%- endcapture -%}
+  {%- assign _recent = _ai.daily_m | slice: -21, 21 -%}
+<a class="wk-entry viz-entry" href="{{ _ip.url | relative_url }}">
+  <span class="viz-mini" aria-hidden="true">
+    {%- for v in _recent -%}
+      {%- assign _lv = 0 -%}
+      {%- if v > 28 -%}{%- assign _lv = 4 -%}
+      {%- elsif v > 20 -%}{%- assign _lv = 3 -%}
+      {%- elsif v > 10 -%}{%- assign _lv = 2 -%}
+      {%- elsif v > 0 -%}{%- assign _lv = 1 -%}
+      {%- endif -%}
+      <i data-lv="{{ _lv }}" style="--i:{{ forloop.index0 }}"></i>
+    {%- endfor -%}
+  </span>
+  <span class="wk-entry-text">
+    <span class="eyebrow">{{ t.insights_title }}</span>
+    <span class="wk-entry-now">{{ t.insights_entry_now | replace: _ph_t, _b_t | replace: _ph_d, _ai.active_days }}</span>
+    <span class="wk-entry-sub">{{ t.insights_entry_sub }}</span>
+  </span>
+  <span class="wk-entry-go" aria-hidden="true">→</span>
+</a>
+{%- endif -%}

@@ -1,0 +1,157 @@
+# ------------------------------------------------------------
+#  数据可视化看板 (Insights) —— 参考 me.abnt.it/ai
+#  · enabled: false → 顶栏入口消失，/insights/ 退回文章页
+#  · 包含两部分：
+#      1. AI 使用可视化（90 天热力图、模型占比、工具占比，可按实际使用随时更新下面数据）
+#      2. 博客内容统计（由 Jekyll 构建时自动从 _posts / _reading / _data/moments 实时计算）
+# ------------------------------------------------------------
+enabled: true
+
+period:
+  end_date: "2026-12-11"
+  days: 90
+
+# 90-day AI usage summary (editable anytime with your real logs; total_tokens_m & active_days match daily_m)
+ai:
+  total_tokens_m: 1515.6     # 1.52B tokens (sum of daily_m below, in millions)
+  est_cost_usd: 518
+  messages: 14820
+  active_days: 79
+
+  models:
+    - name: "Claude Sonnet 4.5"
+      provider: "Anthropic"
+      tokens_m: 576
+      pct: 38.0
+    - name: "Claude Opus 4.5"
+      provider: "Anthropic"
+      tokens_m: 333
+      pct: 22.0
+    - name: "DeepSeek V3 / R1"
+      provider: "DeepSeek"
+      tokens_m: 273
+      pct: 18.0
+    - name: "Gemini 2.5 Pro"
+      provider: "Google"
+      tokens_m: 197
+      pct: 13.0
+    - name: "GPT-5 / Others"
+      provider: "OpenAI & More"
+      tokens_m: 136.6
+      pct: 9.0
+
+  tools:
+    - name: "Claude Code"
+      category: "CLI Agent"
+      tokens_m: 667
+      pct: 44.0
+    - name: "Cursor"
+      category: "IDE"
+      tokens_m: 394
+      pct: 26.0
+    - name: "Web Chat"
+      category: "Research"
+      tokens_m: 258
+      pct: 17.0
+    - name: "Codex / Terminal"
+      category: "Automation"
+      tokens_m: 121
+      pct: 8.0
+    - name: "API Scripts"
+      category: "Tools"
+      tokens_m: 75.6
+      pct: 5.0
+
+  # 90 daily token counts (in millions, oldest -> newest ending on period.end_date)
+  # 0 means rest day. Interactive 7d / 30d / 90d switcher slices this array live!
+  daily_m:
+    - 8.4
+    - 14.2
+    - 21.0
+    - 6.5
+    - 0
+    - 12.8
+    - 19.3
+    - 24.6
+    - 17.1
+    - 9.2
+    - 0
+    - 4.8
+    - 16.5
+    - 28.4
+    - 31.2
+    - 18.9
+    - 11.4
+    - 7.0
+    - 0
+    - 13.6
+    - 22.1
+    - 26.8
+    - 19.5
+    - 15.2
+    - 8.9
+    - 0
+    - 5.1
+    - 14.7
+    - 29.3
+    - 34.0
+    - 21.6
+    - 16.4
+    - 9.8
+    - 0
+    - 12.2
+    - 18.7
+    - 25.4
+    - 22.9
+    - 14.1
+    - 6.3
+    - 0
+    - 10.5
+    - 23.8
+    - 36.2
+    - 27.9
+    - 19.0
+    - 11.7
+    - 4.2
+    - 0
+    - 15.8
+    - 21.4
+    - 28.1
+    - 33.5
+    - 24.0
+    - 12.6
+    - 0
+    - 8.3
+    - 17.9
+    - 26.4
+    - 30.8
+    - 22.5
+    - 13.4
+    - 6.1
+    - 0
+    - 11.9
+    - 20.6
+    - 29.7
+    - 38.4
+    - 27.2
+    - 16.8
+    - 9.4
+    - 0
+    - 14.5
+    - 24.1
+    - 31.6
+    - 26.3
+    - 18.2
+    - 10.7
+    - 5.9
+    - 16.3
+    - 25.8
+    - 34.7
+    - 29.1
+    - 21.4
+    - 15.0
+    - 0
+    - 19.2
+    - 28.6
+    - 35.4
+    - 22.8

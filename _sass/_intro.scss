@@ -1,0 +1,246 @@
+// ─── Homepage Intro Animation (inspired by joyehuang/blog/demos/intro) ──
+// Matches exact --bg on entry & exit for zero flash, failsafe timeout, reduced-motion safe.
+
+// Pre-paint veil armed by inline head script on first visit (with automatic failsafe)
+html[data-intro="armed"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: var(--bg);
+  animation: di-failsafe 1ms linear 4.5s forwards;
+}
+@keyframes di-failsafe { to { visibility: hidden; opacity: 0; pointer-events: none; } }
+
+.intro-lock,
+.intro-lock body {
+  overflow: hidden;
+}
+
+.droit-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--ink);
+  opacity: 1;
+  transition: opacity .62s cubic-bezier(.22, 1, .36, 1);
+  overflow: hidden;
+}
+.droit-intro[hidden] { display: none; }
+.droit-intro.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.di-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.di-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: min(760px, 90vw);
+  min-height: 220px;
+  pointer-events: none;
+}
+
+.di-sub {
+  position: fixed;
+  left: 50%;
+  bottom: 16vh;
+  transform: translate(-50%, 8px);
+  z-index: 3;
+  margin: 0;
+  font: italic 400 clamp(.95rem, 2vw, 1.15rem)/1.5 var(--serif);
+  color: var(--muted);
+  letter-spacing: .04em;
+  opacity: 0;
+  transition: opacity .6s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.di-sub.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.di-skip {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top, 0px));
+  right: 22px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--elevated) 86%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--muted);
+  font: 500 .78rem/1.2 var(--sans);
+  cursor: var(--cursor-pointer, pointer);
+  transition: color .18s, border-color .18s, transform .18s;
+}
+.di-skip:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+// ── Variant: Kinetic Type (inspired by demos/intro/kinetic-type.html) ──
+.di-kinetic-word {
+  position: absolute;
+  display: flex;
+  gap: .04em;
+  font: 500 clamp(3rem, 11vw, 7.2rem)/1 var(--serif);
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.di-kinetic-word.is-brand {
+  color: var(--ink);
+}
+.di-kinetic-word.is-brand .di-ch:last-child {
+  color: var(--accent);
+}
+.di-ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.55em);
+  animation: di-rise .52s cubic-bezier(.16, 1, .3, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 42ms);
+}
+.di-kinetic-word.is-out {
+  animation: di-leave .38s cubic-bezier(.7, 0, .84, 0) forwards;
+}
+.di-wipe {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 34vw;
+  left: -38vw;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 16%, transparent) 78%, color-mix(in srgb, var(--acg-pink) 30%, transparent));
+  animation: di-wipe-go .95s cubic-bezier(.7, 0, .2, 1) forwards;
+}
+
+@keyframes di-rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes di-leave {
+  to { opacity: 0; transform: translateY(-.32em); filter: blur(6px); }
+}
+@keyframes di-wipe-go {
+  to { left: 108vw; }
+}
+
+// ── Variant: Terminal Boot (inspired by demos/intro/terminal-boot.html) ──
+.di-term {
+  width: min(500px, 88vw);
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-ambient);
+  font: 400 .82rem/1.75 var(--mono);
+  color: var(--muted);
+  text-align: left;
+}
+.di-term-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.di-term-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+}
+.di-term-dots i:first-child { background: var(--accent); opacity: .75; }
+.di-term-line {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .26s ease, transform .26s ease;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.di-term-line.is-on {
+  opacity: 1;
+  transform: translateY(0);
+}
+.di-term-line.is-cmd { color: var(--ink); font-weight: 500; }
+.di-term-line.is-ready { color: var(--accent); margin-top: 6px; font-weight: 500; }
+
+// ── Replay Variant Picker (popped from Homepage footer chip) ──
+.di-picker {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 80;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--elevated) 95%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-ambient);
+  min-width: 220px;
+}
+.di-picker[hidden] { display: none; }
+.di-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font: 500 .8rem/1.2 var(--sans);
+  color: var(--muted);
+}
+.di-picker-x {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: var(--cursor-pointer, pointer);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.di-picker-x:hover { background: var(--surface); color: var(--ink); }
+.di-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.di-picker-btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 .82rem/1.2 var(--sans);
+  text-align: left;
+  cursor: var(--cursor-pointer, pointer);
+  transition: border-color .16s, background .16s, transform .16s;
+}
+.di-picker-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro="armed"]::after,
+  .droit-intro { display: none !important; }
+}

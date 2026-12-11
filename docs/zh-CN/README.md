@@ -491,6 +491,7 @@ places:
 | `icon` | [Simple Icons](https://simpleicons.org/) 的 slug，例如 `github`、`x`、`instagram`、`xiaohongshu`、`bilibili`、`zhihu`、`weibo`、`telegram`、`douban`、`spotify` |
 | `handle` | 账号名；没有 `note` 时显示它 |
 | `url` | 完整链接；`/` 开头为站内链接；`mailto:` 也可以 |
+| `copy` | 设为 `true` 时点击复制解析后的链接；也可填字符串直接复制该文本（可选） |
 | `note` | 每种语言一句短话（可选） |
 | `hidden` | 设为 `true` 则隐藏 |
 

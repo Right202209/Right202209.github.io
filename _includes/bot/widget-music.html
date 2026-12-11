@@ -1,0 +1,136 @@
+{%- assign MU = site.data.music -%}
+{%- assign bm = bt.music -%}
+{%- assign _tracks = MU.tracks | default: empty -%}
+{%- assign _n_ph = "{n}" -%}
+{%- assign _auto_on = true -%}
+{%- if MU.autoplay == false -%}{%- assign _auto_on = false -%}{%- endif -%}
+<div class="wd-music" data-music-widget>
+  {% if _tracks.size > 0 %}
+    {%- assign _t0 = _tracks[0] -%}
+    {%- assign _t0_ti = _t0.title -%}
+    {%- if _t0_ti.zh or _t0_ti.en -%}{%- if L == "en" -%}{%- assign _t0_ti = _t0_ti.en | default: _t0_ti.zh -%}{%- else -%}{%- assign _t0_ti = _t0_ti.zh | default: _t0_ti.en -%}{%- endif -%}{%- endif -%}
+    {%- unless _t0_ti -%}{%- assign _t0_ti = _t0.src | split: "/" | last | split: "?" | first | split: "." | first | url_decode -%}{%- endunless -%}
+  <div class="wd-player">
+    <button type="button" class="wd-disc" data-music-play data-music-no-unlock aria-label="{{ bm.play }}">
+      <span class="wd-cover" data-music-cover></span>
+      <svg class="wd-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+      <svg class="wd-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+    </button>
+    <div class="wd-meta">
+      <div class="wd-track-head">
+        <strong class="wd-track-title" data-music-title>{{ _t0_ti | default: bm.idle_title | strip_html | escape }}</strong>
+        <span class="wd-track-source" data-music-source hidden>{{ bm.external_source }}</span>
+      </div>
+      <span class="wd-track-artist" data-music-artist>{{ _t0.artist | default: bm.idle_artist | strip_html | escape }}</span>
+      <div class="wd-seek" data-music-seek data-music-no-unlock role="slider" tabindex="0" aria-label="{{ bm.seek }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <i class="wd-seek-fill"></i>
+      </div>
+      <div class="wd-times">
+        <span data-music-cur>0:00</span>
+        <span data-music-dur>--:--</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wd-controls">
+    <button type="button" class="wd-ctrl-btn" data-music-mode data-music-no-unlock aria-label="{{ bm.mode_loop }}" title="{{ bm.mode_loop }}">
+      <svg class="wd-m-loop" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4V7H7v4H5V6a1 1 0 011-1h11V2zm-10 20l-4-4 4-4v3h10v-4h2v5a1 1 0 01-1 1H7v3z"/></svg>
+      <svg class="wd-m-one" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4V7H7v4H5V6a1 1 0 011-1h11V2zm-10 20l-4-4 4-4v3h10v-4h2v5a1 1 0 01-1 1H7v3z"/><text x="12" y="14.6" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor">1</text></svg>
+      <svg class="wd-m-shuffle" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5h-2V6.41l-4.29 4.3-1.42-1.42L17.59 5H16V3zM4 6h4.59l8.7 8.71L19 13v5h-5v-2h1.59l-8.7-8.71L4 7.29V6zm12 15v-2h1.59l-2.3-2.29 1.42-1.42L19 17.59V16h2v5h-5zM4 18v-2h2.59l2.7-2.71 1.42 1.42L7.41 18H4z"/></svg>
+    </button>
+
+    <div class="wd-transport">
+      <button type="button" class="wd-ctrl-btn" data-music-prev data-music-no-unlock aria-label="{{ bm.prev }}" title="{{ bm.prev }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM19 5.5v13L9.5 12z"/></svg>
+      </button>
+      <button type="button" class="wd-ctrl-btn wd-ctrl-main" data-music-play data-music-no-unlock aria-label="{{ bm.play }}" title="{{ bm.play }}">
+        <svg class="wd-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <svg class="wd-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      </button>
+      <button type="button" class="wd-ctrl-btn" data-music-next data-music-no-unlock aria-label="{{ bm.next }}" title="{{ bm.next }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5.5v13l9.5-6.5z"/></svg>
+      </button>
+    </div>
+
+    <div class="wd-vol-wrap">
+      <button type="button" class="wd-ctrl-btn" data-music-mute data-music-no-unlock aria-label="{{ bm.mute }}" title="{{ bm.mute }}">
+        <svg class="wd-v-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4.03v8.05A4.49 4.49 0 0016.5 12zM14 3.23v2.06a7 7 0 010 13.42v2.06A9 9 0 0014 3.23z"/></svg>
+        <svg class="wd-v-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12A4.5 4.5 0 0014 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0021 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a9 9 0 003.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+      </button>
+      <input type="range" class="wd-vol" data-music-vol data-music-no-unlock min="0" max="1" step="0.02" value="{{ MU.volume | default: 0.72 }}" aria-label="{{ bm.volume }}">
+    </div>
+  </div>
+
+  <div class="wd-autoplay-row">
+    <div class="wd-autoplay-text">
+      <span class="wd-autoplay-label">{{ bm.autoplay_label }}</span>
+      <span class="wd-autoplay-hint" data-music-autoplay-hint>{% if _auto_on %}{{ bm.autoplay_hint_on }}{% else %}{{ bm.autoplay_hint_off }}{% endif %}</span>
+    </div>
+    <button type="button" class="wd-switch{% if _auto_on %} is-on{% endif %}" role="switch" aria-checked="{% if _auto_on %}true{% else %}false{% endif %}" data-music-autoplay data-music-no-unlock aria-label="{{ bm.autoplay_label }}">
+      <span class="wd-switch-thumb" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="wd-playlist-box" data-music-playlist-box>
+    <div class="wd-playlist-head">
+      <span>{{ bm.playlist_title }}</span>
+      <span class="wd-playlist-count">{{ bm.playlist_count | replace: _n_ph, _tracks.size }}</span>
+    </div>
+    <ol class="wd-playlist" data-music-list>
+      {% for tr in _tracks %}
+        {%- assign _ti = tr.title -%}
+        {%- if _ti.zh or _ti.en -%}{%- if L == "en" -%}{%- assign _ti = _ti.en | default: _ti.zh -%}{%- else -%}{%- assign _ti = _ti.zh | default: _ti.en -%}{%- endif -%}{%- endif -%}
+        {%- unless _ti -%}{%- assign _ti = tr.src | split: "/" | last | split: "?" | first | split: "." | first | url_decode -%}{%- endunless -%}
+      <li data-track-idx="{{ forloop.index0 }}">
+        <button type="button" class="wd-track-btn" data-music-track="{{ forloop.index0 }}" data-music-no-unlock>
+          <span class="wd-track-num">{{ forloop.index }}</span>
+          <span class="wd-track-name">{{ _ti | strip_html | escape }}</span>
+          {% if tr.artist %}<span class="wd-track-by">{{ tr.artist | strip_html | escape }}</span>{% endif %}
+        </button>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% else %}
+  <p class="wd-empty">{{ bm.empty }}</p>
+  {% endif %}
+</div>
+
+<script type="application/json" id="droit-music-cfg">
+{
+  "autoplay": {% if MU.autoplay == false %}false{% else %}true{% endif %},
+  "resume": {% if MU.resume == false %}false{% else %}true{% endif %},
+  "mode": {{ MU.mode | default: "loop" | jsonify | replace: "</", "<\/" }},
+  "volume": {{ MU.volume | default: 0.72 | jsonify }},
+  "labels": {
+    "play": {{ bm.play | jsonify | replace: "</", "<\/" }},
+    "pause": {{ bm.pause | jsonify | replace: "</", "<\/" }},
+    "mute": {{ bm.mute | jsonify | replace: "</", "<\/" }},
+    "unmute": {{ bm.unmute | jsonify | replace: "</", "<\/" }},
+    "modeLoop": {{ bm.mode_loop | jsonify | replace: "</", "<\/" }},
+    "modeOne": {{ bm.mode_one | jsonify | replace: "</", "<\/" }},
+    "modeShuffle": {{ bm.mode_shuffle | jsonify | replace: "</", "<\/" }},
+    "autoplayHintOn": {{ bm.autoplay_hint_on | jsonify | replace: "</", "<\/" }},
+    "autoplayHintOff": {{ bm.autoplay_hint_off | jsonify | replace: "</", "<\/" }},
+    "autoplayWaiting": {{ bm.autoplay_waiting | jsonify | replace: "</", "<\/" }},
+    "error": {{ bm.error | jsonify | replace: "</", "<\/" }},
+    "idleTitle": {{ bm.idle_title | jsonify | replace: "</", "<\/" }},
+    "idleArtist": {{ bm.idle_artist | jsonify | replace: "</", "<\/" }}
+  },
+  "tracks": [
+    {%- for tr in _tracks -%}
+      {%- assign _ti = tr.title -%}
+      {%- if _ti.zh or _ti.en -%}{%- if L == "en" -%}{%- assign _ti = _ti.en | default: _ti.zh -%}{%- else -%}{%- assign _ti = _ti.zh | default: _ti.en -%}{%- endif -%}{%- endif -%}
+      {%- unless _ti -%}{%- assign _ti = tr.src | split: "/" | last | split: "?" | first | split: "." | first | url_decode -%}{%- endunless -%}
+      {%- capture _resolved_src %}{% include audio/src.html s=tr.src %}{% endcapture -%}
+      {%- capture _resolved_cov %}{% if tr.cover %}{% include photos/src.html s=tr.cover %}{% endif %}{% endcapture -%}
+      {
+        "src": {{ _resolved_src | strip | jsonify | replace: "</", "<\/" }},
+        "title": {{ _ti | strip_html | jsonify | replace: "</", "<\/" }},
+        "artist": {{ tr.artist | default: "" | strip_html | jsonify | replace: "</", "<\/" }},
+        "cover": {{ _resolved_cov | strip | jsonify | replace: "</", "<\/" }}
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>

@@ -1,0 +1,1083 @@
+// ─── Droit Widget Dock (evolved from Droit Bot Guide) ────────
+// Collapsible bottom-right widget dock hosting Music Player (with proactive playback),
+// Quick Tools, Site Guide, and dynamically registered custom widgets.
+
+.bot-dock {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.bot-dock[hidden] { display: none; }
+
+// Launcher row: live mini status pill / idle bubble + organic mascot FAB
+.bot-fab-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 28px);
+}
+
+.bot-bubble {
+  padding: 5px 8px 5px 7px;
+  border-radius: 13px 13px 4px 13px;
+  background: color-mix(in srgb, var(--elevated) 94%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  font-size: .79rem;
+  color: var(--ink);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: bot-float 3.8s ease-in-out infinite;
+}
+.bot-bubble[hidden] { display: none; }
+.bot-bubble-play {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: .82rem;
+  display: grid;
+  place-items: center;
+  cursor: var(--cursor-pointer, pointer);
+  transition: background .16s, color .16s, transform .16s;
+}
+.bot-bubble-play:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: scale(1.06);
+}
+.bot-bubble-open {
+  border: 0;
+  background: none;
+  padding: 2px 2px;
+  color: var(--ink);
+  font: inherit;
+  cursor: var(--cursor-pointer, pointer);
+}
+.bot-bubble-open:hover { color: var(--accent); }
+.bot-bubble-x {
+  border: 0;
+  background: none;
+  padding: 0 3px;
+  color: var(--subtle);
+  font-size: .95rem;
+  line-height: 1;
+  cursor: var(--cursor-pointer, pointer);
+}
+.bot-bubble-x:hover { color: var(--ink); }
+
+// Compact mini-player pill shown beside FAB when music is active or awaiting unlock
+.bot-mini {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: min(268px, calc(100vw - 92px));
+  padding: 5px 7px 5px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--elevated) 94%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  animation: bot-pop-in .2s cubic-bezier(.22, 1, .36, 1) both;
+}
+.bot-mini[hidden] { display: none; }
+.bot-mini[data-state="waiting"] {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
+}
+.bot-mini-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: none;
+  padding: 3px 4px 3px 0;
+  color: var(--ink);
+  font: 500 .78rem/1.25 var(--sans);
+  text-align: left;
+  cursor: var(--cursor-pointer, pointer);
+}
+.bot-mini-main:hover { color: var(--accent); }
+.bot-mini-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bot-mini-note {
+  flex: none;
+  color: var(--accent);
+  font-size: .84rem;
+  line-height: 1;
+}
+.bot-mini[data-state="playing"] .bot-mini-note { display: none; }
+.bot-mini:not([data-state="playing"]) .wd-eq { display: none; }
+
+.wd-eq {
+  flex: none;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 12px;
+  height: 12px;
+}
+.wd-eq i {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: bottom;
+  animation: wd-eq-bounce .9s ease-in-out infinite alternate;
+}
+.wd-eq i:nth-child(2) { animation-delay: .22s; animation-duration: .72s; }
+.wd-eq i:nth-child(3) { animation-delay: .42s; animation-duration: .84s; }
+
+.bot-mini-btn,
+.bot-mini-x {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: var(--cursor-pointer, pointer);
+  transition: background .15s, color .15s;
+}
+.bot-mini-btn[hidden],
+.bot-mini-x[hidden] { display: none; }
+.bot-mini-btn svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+.bot-mini-btn .wd-ico-pause { display: none; }
+.bot-mini-btn.is-playing .wd-ico-play { display: none; }
+.bot-mini-btn.is-playing .wd-ico-pause { display: block; }
+.bot-mini-btn:hover { background: var(--accent); color: #fff; }
+.bot-mini-x {
+  background: transparent;
+  color: var(--subtle);
+  font-size: 1rem;
+  line-height: 1;
+}
+.bot-mini-x:hover { background: var(--surface); color: var(--ink); }
+
+// Main floating launcher button
+.bot-fab {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  padding: 4px;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  background: var(--elevated);
+  box-shadow: var(--shadow-ambient);
+  display: grid;
+  place-items: center;
+  cursor: var(--cursor-pointer, pointer);
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .2s, box-shadow .22s;
+}
+.bot-fab:hover,
+.bot-fab[aria-expanded="true"] {
+  transform: translateY(-2px) scale(1.04);
+  border-color: var(--accent);
+}
+.bot-fab.is-playing {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-ambient);
+}
+.bot-fab-note {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: .68rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+  opacity: 0;
+  transform: scale(.6);
+  pointer-events: none;
+  transition: opacity .2s, transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+.bot-fab.is-playing .bot-fab-note {
+  opacity: 1;
+  transform: scale(1);
+  animation: bot-float 2.2s ease-in-out infinite;
+}
+
+// Dual-state SVG emblem (Claude-Duet organic clay pebble + continuous ink loop)
+.bot-mascot {
+  --bot-blob: var(--accent);
+  --bot-stroke: var(--ink);
+  position: relative;
+  display: inline-flex;
+  width: var(--bot-size, 44px);
+  height: var(--bot-size, 44px);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+[data-theme="dark"] .bot-mascot {
+  --bot-blob: #c46141;
+  --bot-stroke: #f5f2ea;
+}
+.bot-mascot-layer {
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  transition: opacity .2s cubic-bezier(.22, 1, .36, 1), transform .24s cubic-bezier(.22, 1, .36, 1);
+}
+.bot-mascot-layer > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.bot-mascot-active {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(.95) rotate(-3deg);
+  pointer-events: none;
+}
+.bot-fab:hover .bot-mascot-rest,
+.bot-fab[aria-expanded="true"] .bot-mascot-rest,
+.bot-head:hover .bot-mascot-rest,
+.bot-popout:focus-within .bot-mascot-rest {
+  opacity: 0;
+  transform: scale(.94) rotate(2deg);
+}
+.bot-fab:hover .bot-mascot-active,
+.bot-fab[aria-expanded="true"] .bot-mascot-active,
+.bot-head:hover .bot-mascot-active,
+.bot-popout:focus-within .bot-mascot-active {
+  opacity: 1;
+  transform: scale(1.03) rotate(0deg);
+}
+
+// Popout Widget Dock container
+.bot-popout {
+  width: min(364px, calc(100vw - 28px));
+  max-height: min(78vh, 590px);
+  max-height: min(78dvh, calc(100dvh - 96px), 590px);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--elevated) 96%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-ambient);
+  transform-origin: bottom right;
+  animation: bot-pop-in .22s cubic-bezier(.22, 1, .36, 1) both;
+}
+.bot-popout[hidden] { display: none; }
+
+.bot-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.bot-head-badge {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+.bot-head-text {
+  min-width: 0;
+  flex: 1;
+}
+.bot-head-text strong {
+  display: block;
+  font: 600 .94rem/1.25 var(--sans);
+  color: var(--ink);
+}
+.bot-head-text span {
+  display: block;
+  font-size: .74rem;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.bot-close {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.05rem;
+  display: grid;
+  place-items: center;
+  cursor: var(--cursor-pointer, pointer);
+  transition: background .15s, color .15s;
+}
+.bot-close:hover { background: var(--surface); color: var(--ink); }
+
+// Segmented Widget Tab Bar
+.wd-tabs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.wd-tab {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font: 500 .79rem/1.2 var(--sans);
+  cursor: var(--cursor-pointer, pointer);
+  transition: background .16s, color .16s, box-shadow .16s;
+}
+.wd-tab:hover { color: var(--ink); }
+.wd-tab.is-active,
+.wd-tab[aria-selected="true"] {
+  background: var(--elevated);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+.wd-tab-ico {
+  font-size: .82rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.wd-tab-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity .18s, transform .18s;
+}
+.wd-tab-dot.is-on {
+  opacity: 1;
+  transform: scale(1);
+}
+
+// Widget Panels Viewport
+.wd-panels {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 1px;
+}
+.wd-panel[hidden] { display: none; }
+
+// ── Widget 1: Music Player ───────────────────────────────────
+.wd-music {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 6px;
+}
+.wd-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border-radius: 13px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.wd-disc {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  cursor: var(--cursor-pointer, pointer);
+  background:
+    radial-gradient(circle, var(--bg) 0 3px, transparent 3.5px),
+    repeating-radial-gradient(circle, #18181b 0 1.5px, #2b2b30 1.5px 3px);
+  box-shadow: 0 3px 10px -2px rgba(0, 0, 0, .35);
+  transition: transform .18s, box-shadow .18s;
+}
+.wd-disc:hover,
+.wd-disc:focus-visible {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 3px 10px -2px rgba(0, 0, 0, .3);
+}
+.wd-cover {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: var(--accent) center / cover no-repeat;
+  animation: wd-spin 7s linear infinite;
+  animation-play-state: paused;
+}
+.wd-cover.has-cover { inset: 8px; }
+.wd-music.is-playing .wd-cover { animation-play-state: running; }
+.wd-music.is-loading .wd-disc::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--accent);
+  animation: wd-spin .9s linear infinite;
+}
+.wd-disc svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  fill: currentColor;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45));
+  transition: opacity .16s;
+}
+.wd-disc .wd-ico-pause { opacity: 0; }
+.wd-music.is-playing .wd-disc .wd-ico-play { opacity: 0; }
+.wd-music.is-playing .wd-disc:hover .wd-ico-pause,
+.wd-music.is-playing .wd-disc:focus-visible .wd-ico-pause { opacity: 1; }
+@media (hover: none) {
+  .wd-music.is-playing .wd-disc .wd-ico-pause { opacity: 1; }
+}
+
+.wd-meta {
+  flex: 1;
+  min-width: 0;
+}
+.wd-track-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wd-track-title {
+  flex: 1;
+  min-width: 0;
+  font: 600 .86rem/1.3 var(--sans);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wd-track-source {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: 500 .64rem/1.35 var(--mono);
+}
+.wd-track-source[hidden] { display: none; }
+.wd-track-artist {
+  display: block;
+  font-size: .74rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+.wd-track-artist:empty { display: none; }
+
+.wd-seek {
+  position: relative;
+  height: 16px;
+  margin-top: 4px;
+  cursor: var(--cursor-pointer, pointer);
+  touch-action: none;
+  outline: none;
+  --p: 0%;
+}
+.wd-seek::before,
+.wd-seek-fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  height: 3px;
+  border-radius: 3px;
+}
+.wd-seek::before {
+  right: 0;
+  background: var(--surface-strong);
+}
+.wd-seek-fill {
+  width: var(--p);
+  background: var(--accent);
+}
+.wd-seek-fill::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: -3.5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform .15s;
+}
+.wd-seek:hover .wd-seek-fill::after,
+.wd-seek:focus-visible .wd-seek-fill::after,
+.wd-seek.is-dragging .wd-seek-fill::after {
+  transform: scale(1);
+}
+.wd-seek:focus-visible::before {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.wd-times {
+  display: flex;
+  justify-content: space-between;
+  font: 400 .68rem/1 var(--mono);
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+}
+.wd-music.is-failed .wd-times { color: var(--accent); }
+
+// Transport + mode + volume bar
+.wd-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.wd-transport {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.wd-ctrl-btn {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: var(--cursor-pointer, pointer);
+  transition: background .15s, color .15s, transform .15s;
+}
+.wd-ctrl-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.wd-ctrl-btn:hover:not(:disabled) {
+  background: var(--surface);
+  color: var(--ink);
+}
+.wd-ctrl-btn:disabled {
+  opacity: .35;
+  cursor: default;
+}
+.wd-ctrl-main {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+}
+.wd-ctrl-main:hover:not(:disabled) {
+  background: var(--accent);
+  color: #fff;
+  transform: scale(1.05);
+}
+.wd-ctrl-main .wd-ico-pause { display: none; }
+.wd-music.is-playing .wd-ctrl-main .wd-ico-play { display: none; }
+.wd-music.is-playing .wd-ctrl-main .wd-ico-pause { display: block; }
+
+// Mode icon switching
+[data-music-mode] svg { display: none; }
+[data-music-mode][data-mode="loop"] .wd-m-loop,
+[data-music-mode]:not([data-mode]) .wd-m-loop { display: block; }
+[data-music-mode][data-mode="one"] .wd-m-one { display: block; color: var(--accent); }
+[data-music-mode][data-mode="shuffle"] .wd-m-shuffle { display: block; color: var(--accent); }
+
+// Volume slider
+.wd-vol-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+[data-music-mute] .wd-v-off { display: none; }
+[data-music-mute].is-muted .wd-v-on { display: none; }
+[data-music-mute].is-muted .wd-v-off { display: block; color: var(--accent); }
+.wd-vol {
+  width: 58px;
+  height: 4px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: var(--cursor-pointer, pointer);
+}
+
+// Proactive playback (Autoplay) toggle row
+.wd-autoplay-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.wd-autoplay-text {
+  min-width: 0;
+  flex: 1;
+}
+.wd-autoplay-label {
+  display: block;
+  font: 500 .8rem/1.25 var(--sans);
+  color: var(--ink);
+}
+.wd-autoplay-hint {
+  display: block;
+  font-size: .71rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.wd-switch {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-strong);
+  cursor: var(--cursor-pointer, pointer);
+  transition: background .18s, border-color .18s;
+}
+.wd-switch.is-on,
+.wd-switch[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.wd-switch-thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1);
+}
+.wd-switch.is-on .wd-switch-thumb,
+.wd-switch[aria-checked="true"] .wd-switch-thumb {
+  transform: translateX(16px);
+}
+
+// Playlist list
+.wd-playlist-box {
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.wd-playlist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 11px 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: .72rem;
+  color: var(--muted);
+}
+.wd-playlist-count {
+  font-family: var(--mono);
+  color: var(--subtle);
+}
+.wd-playlist {
+  list-style: none;
+  margin: 0;
+  padding: 5px;
+  max-height: 148px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wd-track-btn {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: 400 .8rem/1.3 var(--sans);
+  text-align: left;
+  cursor: var(--cursor-pointer, pointer);
+  transition: background .15s, color .15s;
+}
+.wd-track-btn:hover { background: var(--surface); }
+.wd-track-num {
+  flex: none;
+  width: 1.3em;
+  text-align: right;
+  font: 500 .7rem/1 var(--mono);
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+}
+.wd-track-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wd-track-by {
+  flex: none;
+  max-width: 38%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .72rem;
+  color: var(--muted);
+}
+.wd-playlist li.is-active .wd-track-btn {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+.wd-playlist li.is-active .wd-track-num { font-size: 0; }
+.wd-playlist li.is-active .wd-track-num::before {
+  content: "♪";
+  font-size: .8rem;
+  color: var(--accent);
+}
+.wd-empty {
+  margin: 0;
+  padding: 16px 12px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px dashed var(--line);
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+
+// ── Widget 2: Quick Tools ────────────────────────────────────
+.wd-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 6px;
+}
+.wd-tool-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wd-tool-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.wd-tool-row[hidden] { display: none; }
+.wd-tool-label {
+  font: 500 .76rem/1.2 var(--sans);
+  color: var(--muted);
+}
+.wd-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.wd-pill {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 500 .75rem/1.25 var(--sans);
+  white-space: nowrap;
+  cursor: var(--cursor-pointer, pointer);
+  transition: background .15s, color .15s, border-color .15s;
+}
+.wd-pill:hover { color: var(--ink); border-color: var(--accent); }
+.wd-pill[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.wd-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.wd-quick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 .74rem/1.2 var(--sans);
+  cursor: var(--cursor-pointer, pointer);
+  transition: border-color .16s, background .16s, transform .16s;
+}
+.wd-quick-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+.wd-quick-ico {
+  font: 500 .95rem/1 var(--mono);
+  color: var(--accent);
+}
+
+// ── Widget 3: Site Guide ─────────────────────────────────────
+.wd-guide {
+  padding-bottom: 4px;
+}
+.bot-greeting {
+  margin: 0 0 10px;
+  font-size: .82rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.bot-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 12px;
+  margin-bottom: 6px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  transition: border-color .18s;
+}
+.bot-hint {
+  margin: 0 0 10px;
+  font-size: .72rem;
+  color: var(--subtle);
+}
+.bot-form:focus-within { border-color: var(--accent); }
+.bot-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 400 .84rem/1.4 var(--sans);
+  outline: none;
+}
+.bot-submit {
+  flex: none;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 500 .75rem/1 var(--sans);
+  cursor: var(--cursor-pointer, pointer);
+}
+.bot-submit:hover { background: var(--accent); color: #fff; }
+
+.bot-search-hits {
+  list-style: none;
+  margin: -4px 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bot-search-hits[hidden] { display: none; }
+.bot-search-hits a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: .8rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.bot-search-hits a:hover { background: var(--surface-strong); color: var(--accent); }
+.bot-search-hits small { color: var(--subtle); font-family: var(--mono); font-size: .7rem; flex: none; }
+
+.bot-guides {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+.bot-guide-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  font: inherit;
+  cursor: var(--cursor-pointer, pointer);
+  transition: border-color .18s, transform .18s, background .18s;
+}
+.bot-guide-item:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+  transform: translateX(2px);
+  color: inherit;
+}
+.bot-guide-title {
+  display: block;
+  font: 500 .83rem/1.3 var(--sans);
+  color: var(--ink);
+}
+.bot-guide-desc {
+  display: block;
+  font-size: .73rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.bot-guide-badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font: 500 .7rem/1.3 var(--mono);
+}
+
+// Footer
+.bot-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.bot-foot-btn {
+  border: 0;
+  background: none;
+  padding: 3px 4px;
+  font: 400 .76rem/1.2 var(--sans);
+  color: var(--subtle);
+  cursor: var(--cursor-pointer, pointer);
+}
+.bot-foot-btn:hover { color: var(--ink); }
+
+// Focus visibility across interactive dock controls
+.bot-dock button:focus-visible,
+.bot-dock a:focus-visible,
+.bot-dock input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes bot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes bot-pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes wd-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes wd-eq-bounce {
+  0%   { transform: scaleY(.3); }
+  100% { transform: scaleY(1); }
+}
+
+@media (max-width: 720px) {
+  .bot-dock { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .bot-bubble { display: none; }
+  .bot-mini { max-width: calc(100vw - 84px); padding: 4px 6px 4px 9px; }
+  .bot-fab { width: 48px; height: 48px; border-radius: 15px; }
+  .bot-fab .bot-mascot { --bot-size: 38px; }
+  .wd-vol { width: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bot-bubble,
+  .bot-popout,
+  .bot-mini,
+  .bot-fab.is-playing .bot-fab-note,
+  .wd-cover,
+  .wd-music.is-loading .wd-disc::after,
+  .wd-eq i { animation: none; }
+  .bot-mascot-layer { transition: none; }
+}

@@ -5,6 +5,23 @@ body {
   font: 400 17px/1.7 var(--sans);
   transition: background .3s, color .3s;
   -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 440px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(75% 65% at 50% 0%, var(--acg-glow), transparent 72%);
+  transition: opacity .35s ease;
+}
+main.wrap, .site-header, .site-footer { position: relative; z-index: 1; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
@@ -17,6 +34,7 @@ img { max-width: 100%; height: auto; }
 .lede { font: italic 400 1.25rem/1.5 var(--serif); color: var(--muted); margin: 0; }
 
 .prose { max-width: var(--measure); }
+.prose.prose-wide { max-width: none; }
 .prose h2, .prose h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; margin: 2.2em 0 .6em; }
 .prose h2 { font-size: 1.7rem; } .prose h3 { font-size: 1.3rem; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.2em; }
@@ -24,9 +42,31 @@ img { max-width: 100%; height: auto; }
   margin: 2em 0; padding: 0 0 0 1.2em; border-left: 2px solid var(--accent);
   font: italic 1.25rem/1.55 var(--serif); color: var(--ink);
 }
-.prose code { font: .88em var(--mono); background: var(--surface); padding: .12em .35em; border-radius: 4px; }
-.prose pre { background: var(--surface); padding: 1.1em 1.3em; border-radius: 10px; overflow-x: auto; font-size: .88rem; line-height: 1.6; }
-.prose pre code { background: none; padding: 0; }
+.prose code { font: .88em var(--mono); background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 75%, transparent); padding: .12em .38em; border-radius: 5px; }
+.prose pre {
+  position: relative;
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  padding: 1.15em 1.35em;
+  border-radius: 12px;
+  overflow-x: auto;
+  font-size: .88rem;
+  line-height: 1.65;
+}
+.prose pre code { background: none; border: 0; padding: 0; }
+.code-wrap { position: relative; }
+.code-copy-btn {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  padding: 4px 10px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--surface); color: var(--muted);
+  font: 500 .72rem/1.2 var(--mono); cursor: var(--cursor-pointer, pointer);
+  opacity: 0; transition: opacity .18s ease, color .15s, border-color .15s, background .15s;
+}
+.code-wrap:hover .code-copy-btn, .code-wrap:focus-within .code-copy-btn, .code-copy-btn.copied { opacity: 1; }
+.code-copy-btn:hover { color: var(--ink); border-color: var(--accent); }
+.code-copy-btn.copied { color: var(--accent); border-color: var(--accent); }
+@media (hover: none) { .code-copy-btn { opacity: .88; } }
 .prose hr { border: 0; text-align: center; margin: 3em 0; }
 .prose hr::after { content: "· · ·"; color: var(--muted); letter-spacing: .6em; }
 .prose img { border-radius: 10px; }

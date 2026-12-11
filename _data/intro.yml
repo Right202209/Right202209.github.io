@@ -1,0 +1,50 @@
+# ------------------------------------------------------------
+#  首页入场动画 (Homepage Intro)
+#  · enabled: false → 全站关闭首页入场动画与重播选择器
+#  · default_variant: constellation (星轨聚合) | kinetic (动态排版) | terminal (终端唤醒)
+#  · version: 修改版本号可让所有回访读者再次自动播放一次
+#  · 支持 URL 强制触发：?intro=constellation / ?intro=kinetic / ?intro=terminal / ?intro=off
+# ------------------------------------------------------------
+enabled: true
+default_variant: constellation
+version: v1
+
+zh-CN:
+  skip: "跳过"
+  replay: "重播入场"
+  picker_title: "选择入场动画"
+  subtitle: "在地图与疆域之间。"
+  variants:
+    constellation: "星轨聚合"
+    kinetic: "动态排版"
+    terminal: "终端唤醒"
+  kinetic_words:
+    - "阅读"
+    - "思索"
+    - "DROIT"
+  terminal_lines:
+    - "$ droit.init --mode=stoa"
+    - "› palette   warm-stone #f5f5f3 ... ok"
+    - "› modules   writing · reading · life ... ok"
+    - "› mascot    white_dog.webp · acg.soft ... ok"
+    - "✦ ready — 欢迎来到公开笔记本"
+
+en:
+  skip: "Skip"
+  replay: "Replay intro"
+  picker_title: "Choose intro"
+  subtitle: "A small place to think slowly."
+  variants:
+    constellation: "Constellation"
+    kinetic: "Kinetic Type"
+    terminal: "Terminal Boot"
+  kinetic_words:
+    - "READ"
+    - "THINK"
+    - "DROIT"
+  terminal_lines:
+    - "$ droit.init --mode=stoa"
+    - "› palette   warm-stone #f5f5f3 ... ok"
+    - "› modules   writing · reading · life ... ok"
+    - "› mascot    white_dog.webp · acg.soft ... ok"
+    - "✦ ready — welcome to the open notebook"

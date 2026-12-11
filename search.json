@@ -25,4 +25,21 @@ layout: null
   {%- endfor -%}
 {%- endfor -%}
 {%- endif %}
+{%- comment -%} Moments: searchable via ⌘K and Bot quick search. {%- endcomment -%}
+{%- assign M = site.data.moments -%}
+{%- if M and M.enabled != false -%}
+{%- for lang in site.languages -%}
+  {%- assign mpage = site.pages | where: "ref", "moments" | where: "lang", lang | first -%}
+  {%- unless mpage -%}{%- continue -%}{%- endunless -%}
+  {%- assign mitems = M[lang] -%}
+  {%- for m in mitems -%}
+    {%- assign md = m.date | date: "%Y-%m-%d" -%}
+    {%- assign mplain = m.text | markdownify | strip_html | strip_newlines -%}
+    {%- assign mmood = m.mood | strip_html -%}
+    {%- capture mttl -%}{% if mmood != "" %}{{ mmood }} {% endif %}{{ mplain | truncate: 36 }}{%- endcapture -%}
+    {%- if emitted > 0 %},{% endif %}{%- assign emitted = emitted | plus: 1 %}
+  {"title": {{ mttl | jsonify }}, "url": {{ mpage.url | relative_url | jsonify }}, "date": {{ md | jsonify }}, "lang": {{ lang | jsonify }}, "text": {{ mplain | jsonify }}}
+  {%- endfor -%}
+{%- endfor -%}
+{%- endif %}
 ]

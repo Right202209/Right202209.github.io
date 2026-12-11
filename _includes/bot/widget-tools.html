@@ -1,0 +1,43 @@
+{%- assign btools = bt.tools -%}
+<div class="wd-tools" data-tools-widget>
+  <div class="wd-tool-rows">
+    <div class="wd-tool-row">
+      <span class="wd-tool-label">{{ t.search_theme_label }}</span>
+      <div class="wd-pills" role="group" aria-label="{{ t.search_theme_label }}">
+        <button type="button" class="wd-pill" data-theme-set="light" aria-pressed="false">{{ t.search_theme_light }}</button>
+        <button type="button" class="wd-pill" data-theme-set="dark" aria-pressed="false">{{ t.search_theme_dark }}</button>
+      </div>
+    </div>
+
+    <div class="wd-tool-row">
+      <span class="wd-tool-label">{{ t.search_acg_label }}</span>
+      <div class="wd-pills" role="group" aria-label="{{ t.search_acg_label }}">
+        <button type="button" class="wd-pill" data-acg-set="off" aria-pressed="false">{{ t.search_acg_off }}</button>
+        <button type="button" class="wd-pill" data-acg-set="soft" aria-pressed="true">{{ t.search_acg_soft }}</button>
+        <button type="button" class="wd-pill" data-acg-set="full" aria-pressed="false">{{ t.search_acg_full }}</button>
+      </div>
+    </div>
+
+    <div class="wd-tool-row" data-oneko-ctrl>
+      <span class="wd-tool-label">{{ t.search_oneko_label }}</span>
+      <div class="wd-pills">
+        <button type="button" class="wd-pill" data-oneko-toggle aria-pressed="false" data-on="{{ t.search_oneko_on }}" data-off="{{ t.search_oneko_off }}">{{ t.search_oneko_off }}</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wd-quick-grid">
+    <button type="button" class="wd-quick-btn" data-dock-top>
+      <span class="wd-quick-ico" aria-hidden="true">↑</span>
+      <span>{{ btools.top }}</span>
+    </button>
+    <button type="button" class="wd-quick-btn" data-search-open="home" data-bot-close-after>
+      <span class="wd-quick-ico" aria-hidden="true">⌘</span>
+      <span>{{ btools.search }}</span>
+    </button>
+    <button type="button" class="wd-quick-btn" data-random-post>
+      <span class="wd-quick-ico" aria-hidden="true">✦</span>
+      <span>{{ btools.random }}</span>
+    </button>
+  </div>
+</div>

@@ -14,3 +14,5 @@ Mountains, mostly. Long walks. Coffee that is too strong.
 {% include weeks/entry.html %}
 {% include photos/entry.html %}
 {% include story/entry.html %}
+{% include moments/entry.html %}
+{% include insights/entry.html %}

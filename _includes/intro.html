@@ -1,0 +1,37 @@
+{%- include lang.html -%}
+{%- assign I = site.data.intro -%}
+{%- if I and I.enabled != false -%}
+{%- assign it = I[L] | default: I['zh-CN'] -%}
+<div class="droit-intro" id="droit-intro" role="presentation" aria-hidden="true" hidden>
+  <canvas class="di-canvas" data-di-canvas aria-hidden="true"></canvas>
+  <div class="di-stage" data-di-stage></div>
+  <p class="di-sub" data-di-sub>{{ it.subtitle }}</p>
+  <button type="button" class="di-skip" data-di-skip>
+    <span>{{ it.skip }}</span>
+    <kbd>Esc</kbd>
+  </button>
+</div>
+
+<div class="di-picker" id="droit-intro-picker" role="dialog" aria-label="{{ it.picker_title }}" hidden>
+  <div class="di-picker-head">
+    <span>{{ it.picker_title }}</span>
+    <button type="button" class="di-picker-x" data-di-picker-close aria-label="{{ t.projects_close }}">×</button>
+  </div>
+  <div class="di-picker-list">
+    <button type="button" class="di-picker-btn" data-di-play="constellation">✦ {{ it.variants.constellation }}</button>
+    <button type="button" class="di-picker-btn" data-di-play="kinetic">Aa {{ it.variants.kinetic }}</button>
+    <button type="button" class="di-picker-btn" data-di-play="terminal">$_ {{ it.variants.terminal }}</button>
+  </div>
+</div>
+
+<script type="application/json" id="droit-intro-cfg">
+{
+  "defaultVariant": {{ I.default_variant | default: "constellation" | jsonify | replace: "</", "<\/" }},
+  "version": {{ I.version | default: "v1" | jsonify | replace: "</", "<\/" }},
+  "subtitle": {{ it.subtitle | jsonify | replace: "</", "<\/" }},
+  "kineticWords": {{ it.kinetic_words | jsonify | replace: "</", "<\/" }},
+  "terminalLines": {{ it.terminal_lines | jsonify | replace: "</", "<\/" }}
+}
+</script>
+<script src="{{ '/assets/js/intro.js' | relative_url }}" defer></script>
+{%- endif -%}

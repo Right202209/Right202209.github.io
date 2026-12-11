@@ -1,0 +1,29 @@
+{%- comment -%}
+  Pluggable: drop {% include moments/entry.html %} into the Life page (matching weeks/entry.html).
+{%- endcomment -%}
+{%- include lang.html -%}
+{%- assign M = site.data.moments -%}
+{%- assign _mp = site.pages | where: "ref", "moments" | where: "lang", L | first -%}
+{%- if M and M.enabled != false and M.entry != false and _mp -%}
+  {%- assign _items = M[L] | default: empty -%}
+  {%- assign _ph_n = "{n}" -%}
+  {%- capture _b_n -%}<b>{{ _items.size }}</b>{%- endcapture -%}
+  {%- assign _first = _items[0] -%}
+  {%- assign _excerpt = _first.text | markdownify | strip_html | strip | truncate: 48 -%}
+<a class="wk-entry mo-entry" href="{{ _mp.url | relative_url }}">
+  <span class="mo-mini" aria-hidden="true">
+    {%- for m in _items limit: 3 -%}
+    <span class="mo-mini-row" style="--i:{{ forloop.index0 }}">
+      <span class="mo-mini-dot">{{ m.mood | default: "✦" }}</span>
+      <span class="mo-mini-bar"></span>
+    </span>
+    {%- endfor -%}
+  </span>
+  <span class="wk-entry-text">
+    <span class="eyebrow">{{ t.moments_title }}</span>
+    <span class="wk-entry-now">{{ t.moments_entry_now | replace: _ph_n, _b_n }}</span>
+    <span class="wk-entry-sub">{% if _excerpt != "" %}{{ _excerpt }}{% else %}{{ t.moments_entry_sub }}{% endif %}</span>
+  </span>
+  <span class="wk-entry-go" aria-hidden="true">→</span>
+</a>
+{%- endif -%}

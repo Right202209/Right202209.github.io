@@ -473,6 +473,7 @@ Edit `_data/social.yml`. Links are shared by both languages; only `note` can dif
 | `icon` | A [Simple Icons](https://simpleicons.org/) slug: `github`, `x`, `instagram`, `xiaohongshu`, `bilibili`, `zhihu`, `weibo`, `telegram`, `douban`, `spotify`… |
 | `handle` | Account name; shown when there is no `note` |
 | `url` | Full link; starting with `/` stays on the site; `mailto:` works too |
+| `copy` | `true` copies the resolved link on click; or set a string to copy that value (optional) |
 | `note` | One short line per language (optional) |
 | `hidden` | `true` hides the entry |
 

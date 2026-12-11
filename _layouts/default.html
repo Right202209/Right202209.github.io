@@ -1,13 +1,27 @@
-{% include lang.html %}<!doctype html>
+{% include lang.html %}{%- assign is_life = false -%}{%- if page.url contains '/life/' -%}{%- assign is_life = true -%}{%- endif -%}{%- assign show_bot = false -%}{%- if site.data.bot and site.data.bot.enabled != false -%}{%- if site.data.bot.scope != 'life' or is_life -%}{%- assign show_bot = true -%}{%- endif -%}{%- endif -%}<!doctype html>
 <html lang="{{ L }}" data-theme="light">
   {% include head.html %}
   <body>
+    {% if page.layout == "post" or page.layout == "reading" %}<div class="read-progress" aria-hidden="true"><i></i></div>{% endif %}
     {% include header.html %}
     <main class="wrap" id="main">
       {{ content }}
     </main>
     {% include footer.html %}
     {% include search.html %}
+    {% if show_bot %}
+      {% include bot.html %}
+    {% endif %}
+    <script>
+      window.COPY_LABEL = { copy: {{ t.code_copy | jsonify }}, copied: {{ t.code_copied | jsonify }} };
+      window.DROIT_ONEKO = {
+        script: {{ '/assets/js/oneko.js' | relative_url | jsonify | replace: "</", "<\/" }},
+        sprite: {{ '/assets/img/oneko.png' | relative_url | jsonify | replace: "</", "<\/" }}
+      };
+      {%- if site.data.anime and site.data.anime.enabled != false and site.data.anime.kaomoji -%}
+      window.DROIT_KAOMOJI = {{ site.data.anime.kaomoji | jsonify | replace: "</", "<\/" }};
+      {%- endif -%}
+    </script>
     <script type="speculationrules">
     { "prerender": [{
         "where": { "and": [
@@ -21,7 +35,10 @@
     </script>
     <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/player.js' | relative_url }}" defer></script>
+    {% if show_bot %}
+    <script src="{{ '/assets/js/bot.js' | relative_url }}" defer></script>
+    {% endif %}
     {% if page.oneko %}{% comment %} The cat chases a mouse pointer, so phones and tablets skip it. {% endcomment %}
-    <script>if (matchMedia('(hover: hover) and (pointer: fine)').matches) { var s = document.createElement('script'); s.src = "{{ '/assets/js/oneko.js' | relative_url }}"; s.dataset.cat = "{{ '/assets/img/oneko.png' | relative_url }}"; s.dataset.persistPosition = "false"; document.body.appendChild(s); }</script>{% endif %}
+    <script>(function () { var off = false; try { off = localStorage.getItem('oneko-global') === '0'; } catch (_) {} if (!off && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.querySelector('script[src*="oneko.js"]')) { var s = document.createElement('script'); s.src = "{{ '/assets/js/oneko.js' | relative_url }}"; s.dataset.cat = "{{ '/assets/img/oneko.png' | relative_url }}"; s.dataset.persistPosition = "false"; document.body.appendChild(s); } })();</script>{% endif %}
   </body>
 </html>

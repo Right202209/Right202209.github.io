@@ -1,10 +1,26 @@
 :root {
-  --bg: #faf9f5;
-  --surface: #f0eee6;
-  --ink: #141413;
-  --muted: #6b6a64;
-  --line: #e3dfd3;
+  /* Taoran-inspired warm stone gray palette (light) */
+  --bg: #f5f5f3;
+  --surface: #eaeae6;
+  --surface-strong: #deded9;
+  --elevated: #fcfcfa;
+  --ink: #141414;
+  --muted: #565652;
+  --subtle: #696963;
+  --line: #dfded8;
   --accent: #d97757;
+  --accent-soft: color-mix(in srgb, #d97757 12%, transparent);
+  --shadow-ambient: 0 20px 50px rgba(20, 20, 20, .07), 0 2px 8px rgba(20, 20, 20, .04);
+  --shadow-card: 0 1px 2px rgba(20, 20, 20, .04), 0 8px 24px -12px rgba(20, 20, 20, .08);
+
+  /* Tasteful ACG / anime accent tokens (decorative + AA text variants) */
+  --acg-pink: #e46b94;
+  --acg-pink-text: #b83b68;
+  --acg-sky: #4a90d9;
+  --acg-sky-text: #2463a8;
+  --acg-violet: #7c67e0;
+  --acg-glow: rgba(217, 119, 87, .07);
+
   --serif: "Newsreader", "Iowan Old Style", Georgia, "Songti SC", serif;
   --sans: "Inter", -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -13,10 +29,24 @@
   --gutter: 28px;
 }
 [data-theme="dark"] {
-  --bg: #1a1916;
-  --surface: #24231f;
-  --ink: #ece9e0;
-  --muted: #9a978d;
-  --line: #34322c;
+  /* Taoran-inspired neutral charcoal gray palette (dark) */
+  --bg: #0f0f10;
+  --surface: #18181b;
+  --surface-strong: #232327;
+  --elevated: #161619;
+  --ink: #efefec;
+  --muted: #9d9d96;
+  --subtle: #8e8e88;
+  --line: #29292e;
   --accent: #e08a6b;
+  --accent-soft: color-mix(in srgb, #e08a6b 16%, transparent);
+  --shadow-ambient: 0 24px 64px rgba(0, 0, 0, .55), 0 2px 10px rgba(0, 0, 0, .35);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 12px 30px -16px rgba(0, 0, 0, .5);
+
+  --acg-pink: #f08ab0;
+  --acg-pink-text: #f39cbd;
+  --acg-sky: #6db0f5;
+  --acg-sky-text: #85bff7;
+  --acg-violet: #a292f5;
+  --acg-glow: rgba(124, 103, 224, .09);
 }

@@ -1,0 +1,271 @@
+// ─── Moments · 动态 / 碎碎念 ─────────────────────────────────
+
+// Life page entry card miniature (matches .wk-entry rhythm)
+.mo-entry { margin-top: 1.4rem; }
+.mo-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 112px;
+  padding: 6px 2px;
+}
+.mo-mini-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--i, 0) * 35ms);
+}
+.mo-mini-dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  font-size: .74rem;
+  line-height: 1;
+}
+.mo-mini-bar {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  transition: background .25s ease;
+}
+.mo-mini-row:nth-child(2) .mo-mini-bar { max-width: 72%; }
+.mo-mini-row:nth-child(3) .mo-mini-bar { max-width: 56%; }
+.mo-entry:hover .mo-mini-row { transform: translateX(3px); }
+.mo-entry:hover .mo-mini-bar { background: color-mix(in srgb, var(--accent) 45%, var(--surface-strong)); }
+@media (max-width: 560px) {
+  .mo-mini { grid-column: 1 / -1; width: 100%; max-width: 180px; }
+}
+
+// Homepage compact preview card (inspired by taoran.weppp.cyou)
+.mo-preview {
+  position: relative;
+  display: block;
+  padding: 18px 22px;
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), border-color .2s, box-shadow .22s;
+}
+.mo-preview:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  box-shadow: var(--shadow-ambient);
+}
+.mo-preview-more {
+  text-decoration: none;
+  color: var(--muted);
+}
+.mo-preview-more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.mo-preview-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: .78rem;
+  color: var(--subtle);
+}
+.mo-preview-body {
+  margin: 0;
+  color: var(--ink);
+  font-size: .96rem;
+  line-height: 1.65;
+}
+.mo-preview-body p { margin: 0; }
+.mo-preview-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: .8rem;
+  color: var(--muted);
+}
+.mo-preview:hover .mo-preview-more { color: var(--accent); }
+
+// Filter row on /moments/
+.mo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 28px;
+}
+.mo-filter {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--elevated);
+  color: var(--muted);
+  font: 500 .82rem/1.2 var(--sans);
+  cursor: var(--cursor-pointer, pointer);
+  transition: background .18s, color .18s, border-color .18s, transform .15s;
+}
+.mo-filter:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.mo-filter[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.mo-filter .mo-cnt {
+  margin-left: 5px;
+  font-size: .74rem;
+  opacity: .72;
+  font-variant-numeric: tabular-nums;
+}
+
+// Stream timeline (qualified with .mo-root / .mo-card to beat .prose overrides)
+.mo-root .mo-stream {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 22px;
+}
+.mo-stream::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 14px;
+  bottom: 14px;
+  width: 1px;
+  background: var(--line);
+}
+.mo-item {
+  position: relative;
+  margin-bottom: 18px;
+}
+.mo-item:last-child { margin-bottom: 0; }
+.mo-item[hidden] { display: none; }
+.mo-item::before {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: 22px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--elevated);
+  border: 2px solid var(--accent);
+  transition: transform .2s ease, background .2s ease;
+}
+.mo-item:hover::before {
+  transform: scale(1.25);
+  background: var(--accent);
+}
+
+.mo-card {
+  padding: 18px 22px;
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: border-color .2s, box-shadow .22s, transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+.mo-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  box-shadow: var(--shadow-ambient);
+}
+.mo-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: .8rem;
+  color: var(--subtle);
+}
+.mo-mood {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: .92rem;
+}
+.mo-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .74rem;
+  font-weight: 500;
+}
+.mo-tag[data-tag="acg"] {
+  background: color-mix(in srgb, var(--acg-pink) 14%, var(--surface));
+  color: var(--acg-pink-text);
+}
+.mo-time {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+.mo-body {
+  font-size: .98rem;
+  line-height: 1.72;
+  color: var(--ink);
+}
+.mo-body p { margin: 0 0 .6em; }
+.mo-body p:last-child { margin-bottom: 0; }
+.mo-card .mo-quote {
+  margin: 12px 0 0;
+  padding: 8px 14px;
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+  font: italic .9rem/1.55 var(--serif);
+  color: var(--muted);
+}
+.mo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .8rem;
+  text-decoration: none;
+  cursor: var(--cursor-pointer, pointer);
+  transition: color .18s, border-color .18s, background .18s;
+}
+.mo-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.mo-empty {
+  padding: 28px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--elevated);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+
+@media (max-width: 720px) {
+  .mo-stream { padding-left: 16px; }
+  .mo-item::before { left: -15px; width: 7px; height: 7px; }
+  .mo-card { padding: 15px 16px; }
+  .mo-time { margin-left: 0; width: 100%; }
+}

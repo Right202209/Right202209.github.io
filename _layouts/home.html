@@ -4,6 +4,15 @@ layout: default
 {% include lang.html %}
 <section class="intro">
   <div class="intro-text">
+    {% assign _acg = site.data.anime %}
+    {% if _acg and _acg.enabled != false and _acg.status[L] %}
+    {% assign _st = _acg.status[L] %}
+    <div class="acg-status">
+      <span class="acg-status-dot" aria-hidden="true">{{ _st.icon }}</span>
+      <span>{{ _st.badge }}</span>
+      {% if _st.sub %}<span class="acg-status-sub">{{ _st.sub }}</span>{% endif %}
+    </div>
+    {% endif %}
     <h1 class="display">{{ site.title }}</h1>
     {% if t.alias %}<p class="alias">{{ t.alias }}</p>{% endif %}
     <div class="prose">{{ content }}</div>
@@ -18,10 +27,12 @@ layout: default
   {% endif %}
 </section>
 
+{% include intro.html %}
+
 {% assign news = site.data.news[L] %}
 {% if news %}
 <section class="block">
-  <h2 class="eyebrow">{{ t.notes }}</h2>
+  <h2 class="eyebrow">{{ t.notes }}<span class="acg-kana" aria-hidden="true">ノート</span></h2>
   <ul class="rows">
     {% for item in news limit: site.home.news_limit %}
     <li><time>{{ item.date | date: t.date_short }}</time><span>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' }}</span></li>
@@ -31,7 +42,7 @@ layout: default
 {% endif %}
 
 <section class="block">
-  <h2 class="eyebrow"><a href="{{ t.nav[1].url | relative_url }}">{{ t.latest }}</a></h2>
+  <h2 class="eyebrow"><a href="{{ t.nav[1].url | relative_url }}">{{ t.latest }}</a><span class="acg-kana" aria-hidden="true">アーカイブ</span></h2>
   <ul class="rows">
     {% assign posts = site.posts | where: "lang", L %}
     {% for post in posts limit: site.home.posts_limit %}

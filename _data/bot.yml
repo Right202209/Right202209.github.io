@@ -1,0 +1,151 @@
+# ------------------------------------------------------------
+#  小组件坞 (Droit Widget Dock) —— 可扩展右下角收纳小组件容器
+#  · enabled: false       → 全站关闭小组件坞
+#  · scope: all | life    → all 为全站展示（推荐，跨页听歌与快捷工具可用）；life 仅在生活栏目展示
+#  · default_widget       → 初次打开默认展开的小组件：music | tools | guide
+#  · widgets.<id>: false  → 单独开关某个内置小组件
+# ------------------------------------------------------------
+enabled: true
+scope: all
+default_widget: music
+
+widgets:
+  music: true
+  tools: true
+  guide: true
+
+zh-CN:
+  name: "小组件坞"
+  kicker: "音乐 · 工具 · 站点向导 ✦"
+  bubble: "点我放首歌，或打开小组件"
+  bubble_play_aria: "立即播放音乐"
+  dismiss: "收起"
+  hide_forever: "隐藏组件坞"
+  close_aria: "收起小组件坞"
+  open_aria: "打开小组件坞"
+  tabs:
+    music: "音乐"
+    tools: "工具"
+    guide: "向导"
+  music:
+    play: "播放"
+    pause: "暂停"
+    prev: "上一首"
+    next: "下一首"
+    seek: "播放进度"
+    volume: "音量"
+    mute: "静音"
+    unmute: "取消静音"
+    autoplay_label: "主动播放"
+    autoplay_hint_on: "进入站点时自动开始播放"
+    autoplay_hint_off: "仅在手动点击时播放"
+    autoplay_waiting: "点任意处开始播放"
+    autoplay_dismiss: "暂不播放"
+    mode_loop: "列表循环"
+    mode_one: "单曲循环"
+    mode_shuffle: "随机播放"
+    playlist_title: "播放列表"
+    playlist_count: "{n} 首"
+    empty: "暂未配置曲目，请在 _data/music.yml 中添加音频链接。"
+    error: "这段音频暂时无法播放"
+    idle_title: "随手放一首歌"
+    idle_artist: "点击播放开始聆听"
+    external_source: "来自页面音频"
+  tools:
+    title: "快捷工具"
+    top: "回到顶部"
+    search: "全站搜索"
+    random: "随机逛一篇"
+  guide:
+    greeting: "你好呀，我是 Droit 的向导「小白」～ 想直接搜文章，还是随便挑个角落看看？"
+    search_placeholder: "搜个关键词，回车直达…"
+    search_hint: "支持搜索文章、书摘、动态与人生周历"
+    search_submit_aria: "执行搜索"
+    guides:
+      - title: "近期碎碎念"
+        desc: "随手记下的灵感、日常与深夜感想"
+        badge: "动态"
+        module: moments
+        url: /life/moments/
+      - title: "AI & 写作可视化"
+        desc: "90 天热力图、模型分布与博客统计"
+        badge: "看板"
+        module: insights
+        url: /life/insights/
+      - title: "打开搜索与站点设定"
+        desc: "全站检索、二次元手账、主题与桌面小猫"
+        badge: "⌘K"
+        action: search
+        tab: home
+      - title: "随机读一篇文字"
+        desc: "把选择交给好奇心，去偶遇一篇笔记"
+        badge: "随机"
+        action: random
+
+en:
+  name: "Widget Dock"
+  kicker: "Music · Tools · Site Guide ✦"
+  bubble: "Play a track or open widgets"
+  bubble_play_aria: "Play music now"
+  dismiss: "Collapse"
+  hide_forever: "Hide dock"
+  close_aria: "Close widget dock"
+  open_aria: "Open widget dock"
+  tabs:
+    music: "Music"
+    tools: "Tools"
+    guide: "Guide"
+  music:
+    play: "Play"
+    pause: "Pause"
+    prev: "Previous track"
+    next: "Next track"
+    seek: "Playback progress"
+    volume: "Volume"
+    mute: "Mute"
+    unmute: "Unmute"
+    autoplay_label: "Auto-play"
+    autoplay_hint_on: "Starts playing automatically on visit"
+    autoplay_hint_off: "Play only when clicked"
+    autoplay_waiting: "Tap anywhere to start music"
+    autoplay_dismiss: "Not now"
+    mode_loop: "Loop playlist"
+    mode_one: "Repeat one"
+    mode_shuffle: "Shuffle"
+    playlist_title: "Playlist"
+    playlist_count: "{n} tracks"
+    empty: "No tracks yet. Add audio URLs in _data/music.yml."
+    error: "This audio cannot be played right now"
+    idle_title: "Put on a record"
+    idle_artist: "Press play to start listening"
+    external_source: "Playing from page"
+  tools:
+    title: "Quick Controls"
+    top: "Back to top"
+    search: "Site search"
+    random: "Random read"
+  guide:
+    greeting: "Hey there! I'm Droit's white-dog guide. Search anything below or jump straight into a corner of the site."
+    search_placeholder: "Type a keyword & press Enter…"
+    search_hint: "Searches writing, reading notes, moments & life weeks"
+    search_submit_aria: "Run search"
+    guides:
+      - title: "Latest Moments"
+        desc: "Short notes, daily sparks & midnight thoughts"
+        badge: "Stream"
+        module: moments
+        url: /en/life/moments/
+      - title: "AI & Writing Insights"
+        desc: "90-day heatmap, model mix & blog metrics"
+        badge: "Viz"
+        module: insights
+        url: /en/life/insights/
+      - title: "Open Search & Hub"
+        desc: "Site search, ACG shelf, vibe toggles & Oneko cat"
+        badge: "⌘K"
+        action: search
+        tab: home
+      - title: "Read Something Random"
+        desc: "Leave it to curiosity and open a random piece"
+        badge: "Lucky"
+        action: random

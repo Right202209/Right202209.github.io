@@ -1,0 +1,11 @@
+---
+layout: page
+ref: insights
+back: life
+wide: true
+title: Insights
+description: A 90-day snapshot of how I use AI, alongside live writing stats from this site.
+permalink: /en/life/insights/
+---
+{% include optional-page.html on=site.data.insights.enabled to="life" %}
+{% if site.data.insights.enabled != false %}{% include insights/dashboard.html %}{% endif %}

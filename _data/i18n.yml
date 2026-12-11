@@ -76,6 +76,76 @@ zh-CN:
   photos_prev: 上一张
   photos_next: 下一张
   photos_close: 关闭
+  moments_title: 动态
+  moments_latest: 近期动态
+  moments_all: 全部
+  moments_more: "全部动态 ({n})"
+  moments_entry_now: "记下了 {n} 条碎碎念"
+  moments_entry_sub: 没来得及写成长文的碎片、日常与深夜念头。
+  moments_empty: 还没有这一类的碎碎念。
+  insights_title: 可视化
+  insights_entry_now: "{tok} tokens · 活跃 {days} 天"
+  insights_entry_sub: 过去 90 天的 AI 使用轨迹，与这座小站的实时写作切片。
+  insights_range_label: 时间范围
+  insights_view_label: 视图模式
+  insights_range_90: 近 90 天
+  insights_range_30: 近 30 天
+  insights_range_7: 近 7 天
+  insights_view_chart: 图表视图
+  insights_view_table: 表格视图
+  insights_top_model: 最常用模型
+  insights_top_tool: 最常用工具
+  insights_total_tokens: Token 总量
+  insights_est_cost: 折合花费
+  insights_est_cost_sub: 按公开定价折算
+  insights_messages: 对话消息数
+  insights_active_days: 活跃天数
+  insights_heatmap_title: 每日使用热力图
+  insights_heatmap_less: 少
+  insights_heatmap_more: 多
+  insights_by_model: 按模型分布
+  insights_by_tool: 按工具分布
+  insights_share_bar: 模型占比总览
+  insights_blog_section: 博客实时统计
+  insights_blog_posts: 公开文章
+  insights_blog_reading: 值得一读
+  insights_blog_moments: 碎碎念动态
+  insights_blog_projects: 作品与仓库
+  insights_col_name: 名称
+  insights_col_cat: 分类
+  insights_col_tokens: Token 量
+  insights_col_share: 占比
+  insights_col_date: 日期
+  insights_note: "AI 统计数据可在 _data/insights.yml 随时更新；博客计数在每次构建时自动汇总。"
+  search_back: 返回
+  search_tab_ctrl: 漫游 & 设定
+  search_ctrl_sub: "主题 · 氛围 · 小猫"
+  search_tab_acg: 二次元手账
+  search_acg_n: "{n} 部作品"
+  search_acg_label: 二次元氛围
+  search_acg_off: 纯净
+  search_acg_soft: 轻二次元
+  search_acg_full: 满血 ACG
+  search_theme_label: 外观主题
+  search_theme_light: 暖灰浅色
+  search_theme_dark: 深灰暗色
+  search_oneko_label: 桌面小猫 Oneko
+  search_oneko_on: 陪伴中
+  search_oneko_off: 休息中
+  search_bot_label: 小组件坞
+  search_bot_on: 显示中
+  search_bot_off: 已隐藏
+  search_quick_nav: 快速直达
+  search_reading_n: "{n} 篇书摘"
+  search_insights_sub: "AI · 写作统计"
+  search_random: 随机逛一篇
+  acg_all: 全部
+  code_copy: 复制
+  code_copied: 已复制
+  social_copy: 复制链接
+  social_copied: 已复制
+  social_copy_failed: 复制失败
+  bot_restore: 小组件坞
 en:
   label: EN
   switch_label: EN
@@ -153,3 +223,73 @@ en:
   photos_prev: Previous
   photos_next: Next
   photos_close: Close
+  moments_title: Moments
+  moments_latest: Latest moment
+  moments_all: All
+  moments_more: "All moments ({n})"
+  moments_entry_now: "{n} moments captured"
+  moments_entry_sub: Short fragments, daily sparks, and thoughts too small for an essay.
+  moments_empty: No moments in this category yet.
+  insights_title: Insights
+  insights_entry_now: "{tok} tokens · {days} active days"
+  insights_entry_sub: A 90-day snapshot of AI usage alongside live site metrics.
+  insights_range_label: Time range
+  insights_view_label: View mode
+  insights_range_90: Last 90 days
+  insights_range_30: Last 30 days
+  insights_range_7: Last 7 days
+  insights_view_chart: Chart view
+  insights_view_table: Table view
+  insights_top_model: Top model
+  insights_top_tool: Top tool
+  insights_total_tokens: Total tokens
+  insights_est_cost: Equivalent cost
+  insights_est_cost_sub: At public API pricing
+  insights_messages: Messages
+  insights_active_days: Active days
+  insights_heatmap_title: Daily activity heatmap
+  insights_heatmap_less: Less
+  insights_heatmap_more: More
+  insights_by_model: By model
+  insights_by_tool: By tool
+  insights_share_bar: Model share overview
+  insights_blog_section: Live site stats
+  insights_blog_posts: Published posts
+  insights_blog_reading: Reading notes
+  insights_blog_moments: Moments
+  insights_blog_projects: Works & repos
+  insights_col_name: Name
+  insights_col_cat: Category
+  insights_col_tokens: Tokens
+  insights_col_share: Share
+  insights_col_date: Date
+  insights_note: "AI metrics live in _data/insights.yml for easy updates; blog metrics are computed live on every build."
+  search_back: Back
+  search_tab_ctrl: Controls & Jump
+  search_ctrl_sub: "Theme · ACG · Oneko"
+  search_tab_acg: ACG Shelf
+  search_acg_n: "{n} titles"
+  search_acg_label: ACG Vibe
+  search_acg_off: Minimal
+  search_acg_soft: Soft ACG
+  search_acg_full: Full ACG
+  search_theme_label: Appearance
+  search_theme_light: Stone Light
+  search_theme_dark: Charcoal Dark
+  search_oneko_label: Desktop Oneko Cat
+  search_oneko_on: Active
+  search_oneko_off: Sleeping
+  search_bot_label: Widget Dock
+  search_bot_on: Visible
+  search_bot_off: Hidden
+  search_quick_nav: Quick jump
+  search_reading_n: "{n} notes"
+  search_insights_sub: "AI · Blog stats"
+  search_random: Feeling lucky
+  acg_all: All
+  code_copy: Copy
+  code_copied: Copied
+  social_copy: Copy link
+  social_copied: Copied
+  social_copy_failed: Copy failed
+  bot_restore: Widget Dock

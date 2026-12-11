@@ -1,0 +1,107 @@
+{%- include lang.html -%}
+{%- assign B = site.data.bot -%}
+{%- if B and B.enabled != false -%}
+{%- assign bt = B[L] | default: B['zh-CN'] -%}
+{%- assign _wcfg = B.widgets -%}
+{%- assign has_music = true -%}
+{%- if _wcfg and _wcfg.music == false -%}{%- assign has_music = false -%}{%- endif -%}
+{%- if site.data.music == nil or site.data.music.enabled == false -%}{%- assign has_music = false -%}{%- endif -%}
+{%- assign has_tools = true -%}
+{%- if _wcfg and _wcfg.tools == false -%}{%- assign has_tools = false -%}{%- endif -%}
+{%- assign has_guide = true -%}
+{%- if _wcfg and _wcfg.guide == false -%}{%- assign has_guide = false -%}{%- endif -%}
+<div class="bot-dock" id="droit-bot" data-bot data-default-widget="{{ B.default_widget | default: 'music' }}">
+  <section class="bot-popout" id="bot-popout" role="dialog" aria-label="{{ bt.name }}" hidden>
+    <header class="bot-head">
+      <span class="bot-head-badge" aria-hidden="true">
+        {% include bot-icon.html size="32px" %}
+      </span>
+      <div class="bot-head-text">
+        <strong>{{ bt.name }}</strong>
+        <span>{{ bt.kicker }}</span>
+      </div>
+      <button type="button" class="bot-close" data-bot-close data-music-no-unlock aria-label="{{ bt.close_aria }}">×</button>
+    </header>
+
+    <div class="wd-tabs" role="tablist" aria-label="{{ bt.name }}" data-widget-tabs>
+      {% if has_music %}
+      <button type="button" class="wd-tab" role="tab" id="wd-tab-music" aria-controls="wd-panel-music" aria-selected="false" data-widget-tab="music">
+        <span class="wd-tab-ico" aria-hidden="true">♪</span>
+        <span>{{ bt.tabs.music }}</span>
+        <i class="wd-tab-dot" data-widget-badge="music" aria-hidden="true"></i>
+      </button>
+      {% endif %}
+      {% if has_tools %}
+      <button type="button" class="wd-tab" role="tab" id="wd-tab-tools" aria-controls="wd-panel-tools" aria-selected="false" data-widget-tab="tools">
+        <span class="wd-tab-ico" aria-hidden="true">✦</span>
+        <span>{{ bt.tabs.tools }}</span>
+        <i class="wd-tab-dot" data-widget-badge="tools" aria-hidden="true"></i>
+      </button>
+      {% endif %}
+      {% if has_guide %}
+      <button type="button" class="wd-tab" role="tab" id="wd-tab-guide" aria-controls="wd-panel-guide" aria-selected="false" data-widget-tab="guide">
+        <span class="wd-tab-ico" aria-hidden="true">◎</span>
+        <span>{{ bt.tabs.guide }}</span>
+        <i class="wd-tab-dot" data-widget-badge="guide" aria-hidden="true"></i>
+      </button>
+      {% endif %}
+    </div>
+
+    <div class="wd-panels" data-widget-panels>
+      {% if has_music %}
+      <div class="wd-panel" role="tabpanel" id="wd-panel-music" aria-labelledby="wd-tab-music" data-widget-panel="music" hidden>
+        {% include bot/widget-music.html %}
+      </div>
+      {% endif %}
+      {% if has_tools %}
+      <div class="wd-panel" role="tabpanel" id="wd-panel-tools" aria-labelledby="wd-tab-tools" data-widget-panel="tools" hidden>
+        {% include bot/widget-tools.html %}
+      </div>
+      {% endif %}
+      {% if has_guide %}
+      <div class="wd-panel" role="tabpanel" id="wd-panel-guide" aria-labelledby="wd-tab-guide" data-widget-panel="guide" hidden>
+        {% include bot/widget-guide.html %}
+      </div>
+      {% endif %}
+    </div>
+
+    <footer class="bot-foot">
+      <button type="button" class="bot-foot-btn" data-bot-dismiss data-music-no-unlock>{{ bt.dismiss }}</button>
+      <button type="button" class="bot-foot-btn" data-bot-hide data-music-no-unlock>{{ bt.hide_forever }}</button>
+    </footer>
+  </section>
+
+  <div class="bot-fab-row">
+    {% if has_music %}
+    <div class="bot-mini" data-bot-mini hidden>
+      <button type="button" class="bot-mini-main" data-mini-open data-music-no-unlock>
+        <span class="wd-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="bot-mini-note" aria-hidden="true">♪</span>
+        <span class="bot-mini-text" data-mini-text></span>
+      </button>
+      <button type="button" class="bot-mini-btn" data-mini-play data-music-no-unlock aria-label="{{ bt.music.play }}">
+        <svg class="wd-ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <svg class="wd-ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      </button>
+      <button type="button" class="bot-mini-btn" data-mini-next data-music-no-unlock aria-label="{{ bt.music.next }}" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5.5v13l9.5-6.5z"/></svg>
+      </button>
+      <button type="button" class="bot-mini-x" data-mini-dismiss data-music-no-unlock aria-label="{{ bt.music.autoplay_dismiss }}" hidden>×</button>
+    </div>
+    {% endif %}
+
+    <div class="bot-bubble" data-bot-bubble>
+      {% if has_music %}
+      <button type="button" class="bot-bubble-play" data-bubble-play data-music-no-unlock aria-label="{{ bt.bubble_play_aria }}" title="{{ bt.bubble_play_aria }}">♪</button>
+      {% endif %}
+      <button type="button" class="bot-bubble-open" data-bubble-open data-music-no-unlock>{{ bt.bubble }}</button>
+      <button type="button" class="bot-bubble-x" data-bot-bubble-close data-music-no-unlock aria-label="{{ bt.dismiss }}">×</button>
+    </div>
+
+    <button type="button" class="bot-fab" data-bot-fab data-music-no-unlock aria-expanded="false" aria-controls="bot-popout" aria-label="{{ bt.open_aria }}">
+      {% include bot-icon.html %}
+      <span class="bot-fab-note" aria-hidden="true">♪</span>
+    </button>
+  </div>
+</div>
+{%- endif -%}

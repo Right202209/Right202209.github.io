@@ -1,0 +1,162 @@
+// ─── ACG / 二次元氛围层 ──────────────────────────────────────
+// Controlled by <html data-acg="off" | "soft" | "full"> (default: soft).
+// Designed to blend harmoniously with Stoa's warm stone-gray palette & Droit illustrations.
+
+// Hero status pill (shown in soft & full modes)
+.acg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 1.25rem;
+  padding: 5px 12px 5px 10px;
+  border-radius: 999px;
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  font: 500 .76rem/1.2 var(--mono);
+  color: var(--muted);
+  letter-spacing: .04em;
+  transition: border-color .2s, transform .2s;
+}
+.acg-status:hover {
+  border-color: color-mix(in srgb, var(--acg-pink) 55%, var(--line));
+  transform: translateY(-1px);
+}
+.acg-status-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--acg-pink);
+  font-size: .85rem;
+  animation: acg-twinkle 3.2s ease-in-out infinite;
+}
+.acg-status-sub {
+  color: var(--subtle);
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+  font-family: var(--sans);
+  font-weight: 400;
+}
+
+// Katakana / romaji subtle micro-decorator beside section eyebrows
+.acg-kana {
+  margin-left: .65em;
+  font: 500 .66rem/1 var(--mono);
+  letter-spacing: .12em;
+  color: var(--subtle);
+  opacity: .75;
+}
+
+// Manga halftone corner frame on hero figure (uses ::before so ::after stays free for .droit-kaomoji)
+[data-acg="soft"] .intro-figure.droit,
+[data-acg="full"] .intro-figure.droit {
+  position: relative;
+}
+[data-acg="soft"] .intro-figure.droit::before,
+[data-acg="full"] .intro-figure.droit::before {
+  content: "";
+  position: absolute;
+  right: -10px;
+  bottom: 24px;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(color-mix(in srgb, var(--acg-pink) 42%, var(--accent)) 1.3px, transparent 1.3px);
+  background-size: 7px 7px;
+  opacity: .42;
+}
+
+// Droit illustration hover kaomoji speech bubble
+.droit-kaomoji {
+  position: relative;
+}
+.droit-kaomoji::after {
+  content: attr(data-kaomoji);
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--elevated) 92%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  font: 500 .72rem/1.2 var(--mono);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(4px) scale(.95);
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s cubic-bezier(.22, 1, .36, 1);
+  backdrop-filter: blur(8px);
+}
+.droit-kaomoji:hover::after {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+// Pure minimal mode turns off all ACG flourishes cleanly
+[data-acg="off"] .acg-status,
+[data-acg="off"] .acg-kana,
+[data-acg="off"] .droit-kaomoji::after,
+[data-acg="off"] .acg-petals {
+  display: none !important;
+}
+
+// Full ACG mode: pastel anime mist + halftone gleam + floating sakura/starlight petals
+[data-acg="full"] {
+  --acg-glow: rgba(228, 107, 148, .12);
+}
+[data-theme="dark"][data-acg="full"] {
+  --acg-glow: rgba(162, 146, 245, .14);
+}
+[data-acg="full"] .card,
+[data-acg="full"] .mo-card,
+[data-acg="full"] .mo-preview {
+  background-image: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--acg-pink) 7%, transparent), transparent 55%);
+}
+[data-acg="full"] .brand .mark {
+  color: var(--acg-pink);
+}
+
+// Floating sakura / starlight ambience layer (only rendered in full ACG mode)
+.acg-petals {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+[data-acg="full"] .acg-petals {
+  display: block;
+}
+.acg-petal {
+  position: absolute;
+  top: -24px;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--acg-pink) 58%, var(--acg-violet));
+  opacity: 0;
+  animation: acg-fall var(--d, 14s) linear var(--delay, 0s) infinite;
+  user-select: none;
+}
+
+@keyframes acg-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: .9; }
+  50% { transform: scale(1.18) rotate(16deg); opacity: 1; }
+}
+@keyframes acg-fall {
+  0%   { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+  12%  { opacity: .48; }
+  85%  { opacity: .38; }
+  100% { transform: translate3d(var(--drift, 48px), 104vh, 0) rotate(220deg); opacity: 0; }
+}
+
+@media (max-width: 720px) {
+  .acg-status { font-size: .72rem; max-width: 100%; }
+  .acg-status-sub { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acg-status-dot, .acg-petal { animation: none !important; }
+  .acg-petals { display: none !important; }
+}

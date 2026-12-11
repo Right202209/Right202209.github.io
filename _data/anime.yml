@@ -1,0 +1,92 @@
+# ------------------------------------------------------------
+#  二次元 / ACG 手账与氛围配置 —— 可插拔模块
+#  · enabled: false → 关闭二次元手账与状态挂件
+#  · status: 首页头图旁的轻二次元状态徽章
+#  · kaomoji: 鼠标悬停在 Droit 白狗插画上时冒泡的可爱颜文字
+#  · shelf: 搜索面板（⌘K）里的「二次元手账 / ACG Shelf」列表
+#      status: watching (在追) | favorite (神作) | completed (已看完)
+#      kind:   anime (番剧) | manga (漫画) | game (游戏)
+# ------------------------------------------------------------
+enabled: true
+
+status:
+  zh-CN:
+    badge: "ステータス · 充电中"
+    sub: "写字 · 折腾"
+    icon: "✦"
+  en:
+    badge: "STATUS · RECHARGING"
+    sub: "Writing · Tinkering · Anime"
+    icon: "✦"
+
+kaomoji:
+  - "(｡･ω･｡)ﾉ♡"
+  - "zzZ... (¦3[▓▓]"
+  - "φ(゜▽゜*)♪"
+  - "(´・ω・`)?"
+  - "✧*｡٩(ˊᗜˋ*)و✧*｡"
+
+statuses:
+  watching:  { zh-CN: 在追, en: Watching }
+  favorite:  { zh-CN: 心头好, en: Favorite }
+  completed: { zh-CN: 已看完, en: Completed }
+
+kinds:
+  anime: { zh-CN: 番剧, en: Anime }
+  manga: { zh-CN: 漫画, en: Manga }
+  game:  { zh-CN: 游戏, en: Game }
+
+shelf:
+  - title: { zh-CN: 葬送的芙莉莲, en: "Frieren: Beyond Journey's End" }
+    jp: 葬送のフリーレン
+    kind: anime
+    status: favorite
+    score: 5
+    note:
+      zh-CN: "关于时间、告别与慢下来的温柔寓言，每一帧都像散文诗。"
+      en: "A gentle meditation on time, memory, and slowing down."
+
+  - title: { zh-CN: 孤独摇滚！, en: "Bocchi the Rock!" }
+    jp: ぼっち・ざ・ろっく！
+    kind: anime
+    status: favorite
+    score: 5
+    note:
+      zh-CN: "把社恐画成艺术品的动画，演出创意满格，吉他声一响就燃起来。"
+      en: "Peak visual comedy and raw heart—makes you want to pick up a guitar."
+
+  - title: { zh-CN: 冰菓, en: Hyouka }
+    jp: 氷菓
+    kind: anime
+    status: completed
+    score: 5
+    note:
+      zh-CN: "节能主义与「我很好奇！」，京都动画把日常拍出了蔷薇色的光。"
+      en: "Energy-conservation meets 'I'm curious!'—KyoAni's rose-colored everyday mystery."
+
+  - title: { zh-CN: 命运石之门, en: "Steins;Gate" }
+    jp: シュタインズ・ゲート
+    kind: anime
+    status: favorite
+    score: 5
+    note:
+      zh-CN: "一切都是命运石之门的选择。中二外衣下最硬核的科幻浪漫。"
+      en: "El Psy Kongroo. Pure sci-fi romance beneath chuunibyou chaos."
+
+  - title: { zh-CN: 赛博朋克：边缘行者, en: "Cyberpunk: Edgerunners" }
+    jp: サイバーパンク エッジランナーズ
+    kind: anime
+    status: completed
+    score: 4
+    note:
+      zh-CN: "夜之城没有活着的传奇，但《I Really Want to Stay at Your House》永远留了下来。"
+      en: "Night City never forgets, and neither does that soundtrack."
+
+  - title: { zh-CN: 空洞骑士, en: Hollow Knight }
+    jp: ホロウナイト
+    kind: game
+    status: watching
+    score: 5
+    note:
+      zh-CN: "在圣巢迷路也是一种享受，泪水之城的雨声百听不厌。"
+      en: "Getting lost in Hallownest is half the magic; the rain in City of Tears never gets old."

@@ -1,13 +1,161 @@
-{% include lang.html %}
+{%- include lang.html -%}
+{%- assign A = site.data.anime -%}
+{%- assign M = site.data.moments -%}
+{%- assign m_items = M[L] | default: empty -%}
+{%- assign posts_lang = site.posts | where: "lang", L -%}
+{%- assign reading_lang = site.reading | where: "lang", L -%}
+{%- assign mpage = site.pages | where: "ref", "moments" | where: "lang", L | first -%}
+{%- assign ipage = site.pages | where: "ref", "insights" | where: "lang", L | first -%}
+{%- assign ppage = site.pages | where: "ref", "projects" | where: "lang", L | first -%}
+{%- assign lpage = site.pages | where: "ref", "life" | where: "lang", L | first -%}
+{%- assign n_ph = "{n}" -%}
 <div class="search" id="search" hidden>
-  <div class="search-panel" role="dialog" aria-label="Search">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="{{ t.search_placeholder }}">
     <div class="search-head">
       <input id="search-input" type="search" placeholder="{{ t.search_placeholder }}" autocomplete="off" enterkeyhint="search">
-      <button type="button" class="search-close" id="search-close">{{ t.search_close }}</button>
+      <button type="button" class="search-esc" data-search-close aria-label="{{ t.search_close }}">ESC</button>
+      <button type="button" class="search-close" id="search-close" data-search-close>{{ t.search_close }}</button>
     </div>
-    <ul id="search-results"></ul>
+
+    <ul id="search-results" hidden></ul>
+
+    <div class="search-hub" id="search-hub">
+      <div class="search-hub-body">
+        <section class="search-pane" id="spane-home" data-search-pane="home">
+          <p class="eyebrow">{{ t.search_quick_nav }}</p>
+          <div class="search-nav-grid">
+            <a class="search-nav-card" href="{{ t.nav[1].url | relative_url }}">
+              <strong>{{ t.nav[1].title }}</strong>
+              <span>{{ t.posts_n | replace: n_ph, posts_lang.size }}</span>
+            </a>
+            <a class="search-nav-card" href="{{ t.nav[2].url | relative_url }}">
+              <strong>{{ t.nav[2].title }}</strong>
+              <span>{{ t.search_reading_n | replace: n_ph, reading_lang.size }}</span>
+            </a>
+            {% if M and M.enabled != false and mpage %}
+            <a class="search-nav-card" href="{{ mpage.url | relative_url }}">
+              <strong>{{ mpage.title }}</strong>
+              <span>{{ m_items.size }}</span>
+            </a>
+            {% endif %}
+            {% if site.data.insights and site.data.insights.enabled != false and ipage %}
+            <a class="search-nav-card" href="{{ ipage.url | relative_url }}">
+              <strong>{{ ipage.title }}</strong>
+              <span>{{ t.search_insights_sub }}</span>
+            </a>
+            {% endif %}
+            {% if lpage %}
+            <a class="search-nav-card" href="{{ lpage.url | relative_url }}">
+              <strong>{{ lpage.title }}</strong>
+              <span>{{ t.weeks_title }}</span>
+            </a>
+            {% endif %}
+            {% if site.data.projects and site.data.projects.enabled != false and ppage %}
+            <a class="search-nav-card" href="{{ ppage.url | relative_url }}">
+              <strong>{{ ppage.title }}</strong>
+              <span>{{ t.projects_works }}</span>
+            </a>
+            {% endif %}
+            <button type="button" class="search-nav-card search-nav-action" data-search-view="ctrl">
+              <strong>{{ t.search_tab_ctrl }}</strong>
+              <span>{{ t.search_ctrl_sub }}</span>
+            </button>
+            {% if A and A.enabled != false %}
+            <button type="button" class="search-nav-card search-nav-action" data-search-view="acg">
+              <strong>{{ t.search_tab_acg }}</strong>
+              <span>{{ t.search_acg_n | replace: n_ph, A.shelf.size }}</span>
+            </button>
+            {% endif %}
+            <button type="button" class="search-nav-card" data-random-post>
+              <strong>✦ {{ t.search_random }}</strong>
+              <span>{{ t.latest }}</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="search-pane" id="spane-ctrl" data-search-pane="ctrl" hidden>
+          <div class="search-subhead">
+            <button type="button" class="search-back" data-search-view="home"><span>←</span>{{ t.search_back }}</button>
+            <strong>{{ t.search_tab_ctrl }}</strong>
+          </div>
+          <div class="search-controls">
+            <div class="search-ctrl">
+              <span class="search-ctrl-label">{{ t.search_acg_label }}</span>
+              <div class="search-pills" role="group" aria-label="{{ t.search_acg_label }}">
+                <button type="button" class="search-pill" data-acg-set="off" aria-pressed="false">{{ t.search_acg_off }}</button>
+                <button type="button" class="search-pill" data-acg-set="soft" aria-pressed="true">{{ t.search_acg_soft }}</button>
+                <button type="button" class="search-pill" data-acg-set="full" aria-pressed="false">{{ t.search_acg_full }}</button>
+              </div>
+            </div>
+
+            <div class="search-ctrl">
+              <span class="search-ctrl-label">{{ t.search_theme_label }}</span>
+              <div class="search-pills" role="group" aria-label="{{ t.search_theme_label }}">
+                <button type="button" class="search-pill" data-theme-set="light" aria-pressed="false">{{ t.search_theme_light }}</button>
+                <button type="button" class="search-pill" data-theme-set="dark" aria-pressed="false">{{ t.search_theme_dark }}</button>
+              </div>
+            </div>
+
+            <div class="search-ctrl" data-oneko-ctrl>
+              <span class="search-ctrl-label">{{ t.search_oneko_label }}</span>
+              <div class="search-pills">
+                <button type="button" class="search-pill" data-oneko-toggle aria-pressed="false" data-on="{{ t.search_oneko_on }}" data-off="{{ t.search_oneko_off }}">{{ t.search_oneko_off }}</button>
+              </div>
+            </div>
+
+            {% if site.data.bot and site.data.bot.enabled != false %}
+            <div class="search-ctrl">
+              <span class="search-ctrl-label">{{ t.search_bot_label }}</span>
+              <div class="search-pills">
+                <button type="button" class="search-pill" data-bot-toggle aria-pressed="true" data-on="{{ t.search_bot_on }}" data-off="{{ t.search_bot_off }}">{{ t.search_bot_on }}</button>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </section>
+
+        {% if A and A.enabled != false %}
+        <section class="search-pane" id="spane-acg" data-search-pane="acg" hidden>
+          <div class="search-subhead">
+            <button type="button" class="search-back" data-search-view="home"><span>←</span>{{ t.search_back }}</button>
+            <strong>{{ t.search_tab_acg }}</strong>
+          </div>
+          <div class="acg-filters" role="group" aria-label="{{ t.search_tab_acg }}">
+            <button type="button" class="mo-filter" data-acg-filter="all" aria-pressed="true">{{ t.acg_all }}</button>
+            {% for pair in A.statuses %}
+              {% assign sk = pair[0] %}
+              {% assign sv = pair[1] %}
+            <button type="button" class="mo-filter" data-acg-filter="{{ sk }}" aria-pressed="false">{{ sv[L] | default: sk }}</button>
+            {% endfor %}
+          </div>
+          <ul class="acg-grid">
+            {% for entry in A.shelf %}
+              {% assign st_info = A.statuses[entry.status] %}
+              {% assign kd_info = A.kinds[entry.kind] %}
+            <li class="acg-card" data-acg-status="{{ entry.status }}">
+              <div class="acg-card-top">
+                <span class="acg-badge" data-status="{{ entry.status }}">{{ st_info[L] | default: entry.status }}</span>
+                <span class="acg-badge">{{ kd_info[L] | default: entry.kind }}</span>
+                {% if entry.score %}
+                <span class="acg-stars" aria-label="{{ entry.score }} / 5">{% for n in (1..entry.score) %}★{% endfor %}</span>
+                {% endif %}
+              </div>
+              <h3>{{ entry.title[L] | default: entry.title['zh-CN'] }}</h3>
+              {% if entry.jp %}<span class="acg-jp">{{ entry.jp }}</span>{% endif %}
+              <p class="acg-note">{{ entry.note[L] | default: entry.note['zh-CN'] }}</p>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+      </div>
+    </div>
   </div>
 </div>
 <script>window.SEARCH_INDEX = "{{ '/search.json' | relative_url }}"; window.SEARCH_EMPTY = {{ t.search_empty | jsonify }};
 {%- capture se %}{% include droit.html key="search_empty" url_only="1" %}{% endcapture %}{%- capture sl %}{% include droit.html key="search_loading" url_only="1" %}{% endcapture %}
-window.SEARCH_ART = { empty: {{ se | strip | jsonify }}, loading: {{ sl | strip | jsonify }} };</script>
+window.SEARCH_ART = { empty: {{ se | strip | jsonify }}, loading: {{ sl | strip | jsonify }} };
+window.DROIT_POSTS = [
+  {%- assign _all_r = site.posts | concat: site.reading | where: "lang", L -%}
+  {%- for _p in _all_r %}{{ _p.url | relative_url | jsonify | replace: "</", "<\/" }}{% unless forloop.last %},{% endunless %}{% endfor -%}
+];</script>

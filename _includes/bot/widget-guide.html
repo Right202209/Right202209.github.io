@@ -1,0 +1,47 @@
+{%- assign bg = bt.guide -%}
+<div class="wd-guide" data-guide-widget>
+  <p class="bot-greeting">{{ bg.greeting }}</p>
+
+  <form class="bot-form" data-bot-form>
+    <input class="bot-input" type="search" data-bot-input placeholder="{{ bg.search_placeholder }}" autocomplete="off" aria-label="{{ bg.search_placeholder }}">
+    <button type="submit" class="bot-submit" aria-label="{{ bg.search_submit_aria }}">↵</button>
+  </form>
+  {% if bg.search_hint %}<p class="bot-hint">{{ bg.search_hint }}</p>{% endif %}
+  <ul class="bot-search-hits" data-bot-hits hidden></ul>
+
+  <div class="bot-guides">
+    {% for g in bg.guides %}
+      {% assign _mod_ok = true %}
+      {% if g.module %}
+        {% assign _mod = site.data[g.module] %}
+        {% if _mod == nil or _mod.enabled == false %}{% assign _mod_ok = false %}{% endif %}
+      {% endif %}
+      {% unless _mod_ok %}{% continue %}{% endunless %}
+      {% if g.action == "search" %}
+      <button type="button" class="bot-guide-item" data-search-open="{{ g.tab | default: 'home' }}" data-bot-close-after>
+        <span>
+          <span class="bot-guide-title">{{ g.title }}</span>
+          <span class="bot-guide-desc">{{ g.desc }}</span>
+        </span>
+        <span class="bot-guide-badge">{{ g.badge }}</span>
+      </button>
+      {% elsif g.action == "random" %}
+      <button type="button" class="bot-guide-item" data-random-post>
+        <span>
+          <span class="bot-guide-title">{{ g.title }}</span>
+          <span class="bot-guide-desc">{{ g.desc }}</span>
+        </span>
+        <span class="bot-guide-badge">{{ g.badge }}</span>
+      </button>
+      {% else %}
+      <a class="bot-guide-item" href="{{ g.url | relative_url }}">
+        <span>
+          <span class="bot-guide-title">{{ g.title }}</span>
+          <span class="bot-guide-desc">{{ g.desc }}</span>
+        </span>
+        <span class="bot-guide-badge">{{ g.badge }}</span>
+      </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

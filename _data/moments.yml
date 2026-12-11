@@ -1,0 +1,115 @@
+# ------------------------------------------------------------
+#  动态 / 碎碎念 (Moments) —— 可插拔模块
+#  · enabled: false → 顶栏和首页预览消失，/moments/ 退回文章页
+#  · 每一条动态支持字段：
+#      date   日期 (YYYY-MM-DD)
+#      time   时间 (可选，如 "23:18")
+#      mood   表情/心情 (可选，如 "🌙"、"☕"、"✨")
+#      tag    分类标签，建议用下面的英文 key 便于双语筛选：
+#             thought (思考) | life (生活) | acg (二次元) | dev (折腾) | reading (阅读)
+#      text   正文，支持 Markdown（中英文各自写）
+#      quote  顺手摘录的一句话（可选）
+#      link   附带外链或站内链接 { label, url }（可选）
+# ------------------------------------------------------------
+enabled: true
+
+tags:
+  thought: { zh-CN: 思考, en: Thought }
+  life:    { zh-CN: 生活, en: Life }
+  acg:     { zh-CN: 二次元, en: ACG }
+  dev:     { zh-CN: 折腾, en: Dev }
+  reading: { zh-CN: 阅读, en: Reading }
+
+zh-CN:
+  - date: 2026-12-11
+    time: "22:40"
+    mood: "✨"
+    tag: dev
+    text: "给博客换上了柔和的灰调底色，加了抽屉、小白向导和可视化看板。把自己的数字角落一点点打磨成喜欢的样子，本身就很治愈。"
+    quote: "做自己会反复打开的网页。"
+
+  - date: 2026-12-06
+    time: "00:15"
+    mood: "🌙"
+    tag: acg
+    text: "深夜重温《葬送的芙莉莲》的配乐。好的番剧就像漫长的散步，不急着赶往结局，而是在路边停下来看一朵开了很久的花。"
+    link:
+      label: "打开二次元手账"
+      search_tab: acg
+
+  - date: 2026-11-24
+    time: "16:20"
+    mood: "🤖"
+    tag: thought
+    text: "和 AI 结对写代码久了，越来越觉得：**提出好问题**比**记住语法**重要十倍。工具在加速，但审美和判断力只能靠自己慢慢长出来。"
+    link:
+      label: "查看 AI 使用可视化 →"
+      url: /life/insights/
+
+  - date: 2026-11-08
+    time: "19:05"
+    mood: "☕"
+    tag: life
+    text: "傍晚风很凉，泡了一杯手冲，什么也没做，只是看着窗外的云慢慢变成灰紫色。偶尔离线一会儿，大脑才会有空隙。"
+
+  - date: 2026-10-18
+    time: "21:30"
+    mood: "📖"
+    tag: reading
+    text: "翻完《如何做出伟大的工作》。好奇心不是规划出来的，而是顺着那些让你忍不住多看两眼的小念头走出来的。"
+    link:
+      label: "读读笔记 →"
+      url: /reading/how-to-do-great-work/
+
+  - date: 2026-10-01
+    time: "14:00"
+    mood: "🌱"
+    tag: thought
+    text: "重新开始写。空白的页面，依然最难，但也最自由。"
+
+en:
+  - date: 2026-12-11
+    time: "22:40"
+    mood: "✨"
+    tag: dev
+    text: "Moved the blog to a soft stone-gray palette, added a slide-up drawer, a little Droit bot guide, and an insights dashboard. Polishing a quiet corner of the web is strangely restorative."
+    quote: "Build the kind of webpage you love opening yourself."
+
+  - date: 2026-12-06
+    time: "00:15"
+    mood: "🌙"
+    tag: acg
+    text: "Re-listening to the *Frieren* soundtrack past midnight. Great anime feels like a long walk—never rushing to the ending, stopping to notice a flower that bloomed a decade ago."
+    link:
+      label: "Open ACG Shelf"
+      search_tab: acg
+
+  - date: 2026-11-24
+    time: "16:20"
+    mood: "🤖"
+    tag: thought
+    text: "After months of coding with AI, it feels clearer than ever: **asking the right question** matters ten times more than memorizing syntax. Tools accelerate; taste still grows slowly."
+    link:
+      label: "Explore Insights →"
+      url: /en/life/insights/
+
+  - date: 2026-11-08
+    time: "19:05"
+    mood: "☕"
+    tag: life
+    text: "Cool evening breeze, a mug of pour-over, doing nothing at all while clouds faded to slate violet. Going offline for an hour gives thoughts room to breathe."
+
+  - date: 2026-10-18
+    time: "21:30"
+    mood: "📖"
+    tag: reading
+    text: "Finished *How to Do Great Work*. Curiosity isn't planned on a spreadsheet—it's followed along the small sparks you can't stop looking back at."
+    link:
+      label: "Read the note →"
+      url: /en/reading/how-to-do-great-work/
+
+  - date: 2026-10-01
+    time: "14:00"
+    mood: "🌱"
+    tag: thought
+    text: "Started this notebook again. The blank page is still the hardest part—and the freest."
